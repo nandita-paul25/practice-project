@@ -1,0 +1,20 @@
+.advertise-hero {
+  background: linear-gradient(135deg, #0052cc 0%, #092c4c 100%);
+  color: #ffffff;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.ad-package-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e1e1e5;
+  padding: 36px 28px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+}
+
+.ad-package-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+}

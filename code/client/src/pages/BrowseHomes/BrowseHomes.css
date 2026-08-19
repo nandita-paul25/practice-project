@@ -1,0 +1,16 @@
+.browse-hero {
+  background: linear-gradient(135deg, #092c4c 0%, #006aff 100%);
+  color: #ffffff;
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.filter-bar {
+  background: #ffffff;
+  border-bottom: 1px solid #e1e1e5;
+  padding: 16px 24px;
+  position: sticky;
+  top: 80px;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}

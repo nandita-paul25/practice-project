@@ -1,0 +1,28 @@
+.home-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+}
+
+.home-banner-section {
+  background-color: #f9f9fb;
+  border-y: 1px solid #e1e1e5;
+  padding: 40px 24px;
+  text-align: center;
+  margin: 40px 0;
+}
+
+.home-banner-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: #2a2a33;
+  margin-bottom: 8px;
+}
+
+.home-banner-subtitle {
+  font-size: 15px;
+  color: #54545a;
+  max-width: 600px;
+  margin: 0 auto;
+}

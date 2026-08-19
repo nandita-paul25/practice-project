@@ -1,0 +1,14 @@
+.investor-hero {
+  background: linear-gradient(135deg, #092c4c 0%, #08060d 100%);
+  color: #ffffff;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.financial-card {
+  background: #ffffff;
+  border: 1px solid #e1e1e5;
+  border-radius: 12px;
+  padding: 28px;
+  height: 100%;
+}

@@ -1,0 +1,19 @@
+.press-hero {
+  background: linear-gradient(135deg, #0052cc 0%, #092c4c 100%);
+  color: #ffffff;
+  padding: 70px 24px;
+  text-align: center;
+}
+
+.press-article-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e1e1e5;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.press-article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+}

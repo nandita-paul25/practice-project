@@ -1,0 +1,14 @@
+.home-loans-hero {
+  background: linear-gradient(135deg, #0052cc 0%, #092c4c 100%);
+  color: #ffffff;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.rate-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e1e1e5;
+  padding: 24px;
+  text-align: center;
+}

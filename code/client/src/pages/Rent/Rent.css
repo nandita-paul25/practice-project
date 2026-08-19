@@ -1,0 +1,59 @@
+.rent-split-container {
+  display: flex;
+  height: calc(100vh - 80px);
+  overflow: hidden;
+}
+
+.rent-map-side {
+  flex: 1.1;
+  height: 100%;
+  position: relative;
+  background-color: #e5e3df;
+}
+
+.rent-map-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rent-price-pin {
+  position: absolute;
+  background: #ffffff;
+  color: #00a76f;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: all 0.2s ease;
+  border: 2px solid #00a76f;
+  z-index: 5;
+}
+
+.rent-price-pin:hover, .rent-price-pin.active {
+  background: #00a76f;
+  color: #ffffff;
+  transform: translate(-50%, -50%) scale(1.15);
+  z-index: 20;
+}
+
+.rent-cards-side {
+  flex: 0.9;
+  height: 100%;
+  overflow-y: auto;
+  padding: 24px;
+  background-color: #ffffff;
+}
+
+@media (max-width: 991px) {
+  .rent-split-container {
+    flex-direction: column;
+    height: auto;
+  }
+  .rent-map-side {
+    height: 320px;
+  }
+}

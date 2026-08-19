@@ -1,0 +1,14 @@
+.manage-rentals-hero {
+  background: linear-gradient(135deg, #092c4c 0%, #006aff 100%);
+  color: #ffffff;
+  padding: 70px 24px;
+  text-align: center;
+}
+
+.rental-dashboard-card {
+  background: #ffffff;
+  border: 1px solid #e1e1e5;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+}

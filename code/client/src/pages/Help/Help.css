@@ -1,0 +1,20 @@
+.help-hero {
+  background: linear-gradient(135deg, #092c4c 0%, #006aff 100%);
+  color: #ffffff;
+  padding: 70px 24px;
+  text-align: center;
+}
+
+.help-topic-card {
+  background: #ffffff;
+  border: 1px solid #e1e1e5;
+  border-radius: 12px;
+  padding: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+}
+
+.help-topic-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+}

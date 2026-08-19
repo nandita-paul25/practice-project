@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --zillow-blue: #006aff;
+  --zillow-blue-hover: #0052cc;
+  --zillow-dark-blue: #092c4c;
+  --zillow-text-dark: #2a2a33;
+  --zillow-text-muted: #54545a;
+  --zillow-bg-light: #f9f9fb;
+  --zillow-border: #d1d1d5;
+  --zillow-card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  --zillow-font: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  font-family: var(--zillow-font);
+  color: var(--zillow-text-dark);
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* Global Responsive Typography Rules */
+@media (max-width: 576px) {
+  .display-1, .display-2 {
+    font-size: 2.25rem !important;
+  }
+  .display-3, .display-4 {
+    font-size: 1.75rem !important;
+  }
+  .container {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}

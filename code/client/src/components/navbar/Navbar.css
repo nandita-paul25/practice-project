@@ -1,0 +1,100 @@
+.zillow-header {
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e1e1e5;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  padding: 0 24px;
+  position: relative;
+}
+
+/* Left flex section */
+.header-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* Center Logo - Absolutely centered for perfect symmetry */
+.header-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.zillow-brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 28px;
+  font-weight: 800;
+  color: #006aff;
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.zillow-brand-logo:hover {
+  color: #0052cc;
+}
+
+/* Right flex section */
+.header-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.header-nav-link {
+  font-size: 15px;
+  font-weight: 600;
+  color: #2a2a33;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: all 0.15s ease;
+}
+
+.header-nav-link:hover {
+  color: #006aff;
+  background-color: #f0f6ff;
+}
+
+.hamburger-btn {
+  background: none;
+  border: none;
+  color: #2a2a33;
+  padding: 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.hamburger-btn:hover {
+  background-color: #f1f1f5;
+}
+
+@media (max-width: 991px) {
+  .header-container {
+    height: 64px;
+    padding: 0 16px;
+  }
+  .zillow-brand-logo {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,35 @@
+.sell-hero {
+  background: linear-gradient(135deg, #092c4c 0%, #006aff 100%);
+  color: #ffffff;
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.sell-option-card {
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e1e1e5;
+  padding: 36px 28px;
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sell-option-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.sell-icon-wrapper {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
