@@ -21,6 +21,7 @@ import NewConstruction from './pages/NewConstruction/NewConstruction';
 import RentalBuildings from './pages/RentalBuildings/RentalBuildings';
 import ApartmentsForRent from './pages/ApartmentsForRent/ApartmentsForRent';
 import HousesForRent from './pages/HousesForRent/HousesForRent';
+import Admin from './pages/Admin/Admin';
 
 function App() {
   return (
@@ -47,6 +48,7 @@ function App() {
         <Route path="/rental-buildings" element={<RentalBuildings />} />
         <Route path="/apartments-for-rent" element={<ApartmentsForRent />} />
         <Route path="/houses-for-rent" element={<HousesForRent />} />
+        <Route path="/admin" element={<Admin />} />
       </Routes>
     </BrowserRouter>
   );

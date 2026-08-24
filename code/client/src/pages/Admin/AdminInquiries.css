@@ -1,0 +1,258 @@
+/* Admin Inquiries Styling */
+.admin-inquiries-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inquiries-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.inquiries-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 991px) {
+  .inquiries-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.inquiries-list-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.inquiry-item-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.inquiry-item-card:hover {
+  border-color: #006aff;
+  transform: translateX(2px);
+}
+
+.inquiry-item-card.active {
+  border-color: #006aff;
+  background: #f0f7ff;
+  box-shadow: 0 4px 12px rgba(0, 106, 255, 0.15);
+}
+
+.inq-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.inq-name {
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+.inq-status-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+
+.status-new { background: #dbeafe; color: #1e40af; }
+.status-in-contact { background: #fef3c7; color: #92400e; }
+.status-closed { background: #dcfce7; color: #166534; }
+
+.inq-type {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #006aff;
+  margin-bottom: 4px;
+}
+
+.inq-property {
+  font-size: 0.78rem;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.inq-footer {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: #94a3b8;
+}
+
+/* Detail Card */
+.inquiry-detail-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  min-height: 500px;
+}
+
+.no-selection-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  color: #64748b;
+  padding: 40px;
+}
+
+.detail-view-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 16px;
+}
+
+.detail-id {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  background: #f1f5f9;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.detail-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 6px 0;
+}
+
+.detail-tags {
+  display: flex;
+  gap: 8px;
+}
+
+.badge-tag {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.status-dropdown select {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.detail-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.info-box {
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.col-span-2 {
+  grid-column: span 2;
+}
+
+.info-label {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.info-val {
+  font-size: 0.9rem;
+  color: #0f172a;
+}
+
+.message-box-card {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+.message-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #92400e;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.message-text {
+  font-size: 0.9rem;
+  color: #78350f;
+  margin: 0;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.reply-box-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.reply-box-form textarea:focus {
+  outline: none;
+  border-color: #006aff;
+}
+
+.btn-send-reply {
+  background: #006aff;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
