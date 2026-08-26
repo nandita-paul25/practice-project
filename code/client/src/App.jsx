@@ -22,6 +22,8 @@ import RentalBuildings from './pages/RentalBuildings/RentalBuildings';
 import ApartmentsForRent from './pages/ApartmentsForRent/ApartmentsForRent';
 import HousesForRent from './pages/HousesForRent/HousesForRent';
 import Admin from './pages/Admin/Admin';
+import AdminLogin from './pages/Admin/AdminLogin';
+import ResetPassword from './pages/Auth/ResetPassword';
 
 function App() {
   return (
@@ -49,6 +51,8 @@ function App() {
         <Route path="/apartments-for-rent" element={<ApartmentsForRent />} />
         <Route path="/houses-for-rent" element={<HousesForRent />} />
         <Route path="/admin" element={<Admin />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
       </Routes>
     </BrowserRouter>
   );

@@ -4,11 +4,20 @@ import AdminDashboard from './AdminDashboard';
 import AdminProperties from './AdminProperties';
 import AdminUsers from './AdminUsers';
 import AdminInquiries from './AdminInquiries';
+import AdminProfile from './AdminProfile';
 import AdminSettings from './AdminSettings';
 
 function Admin() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [isPropertyModalOpen, setIsPropertyModalOpen] = useState(false);
+
+  // Retrieve user role from session
+  const storedUser = localStorage.getItem('zillow_user');
+  const currentUser = storedUser ? JSON.parse(storedUser) : null;
+  const userRole = currentUser?.role || 'agent';
+
+  // Enforce access control: 'users' tab is strictly for Admin role
+  const effectiveTab = (activeTab === 'users' && userRole !== 'admin') ? 'dashboard' : activeTab;
 
   const handleOpenAddProperty = () => {
     setActiveTab('properties');
@@ -16,7 +25,7 @@ function Admin() {
   };
 
   const renderActiveView = () => {
-    switch (activeTab) {
+    switch (effectiveTab) {
       case 'dashboard':
         return (
           <AdminDashboard
@@ -32,9 +41,11 @@ function Admin() {
           />
         );
       case 'users':
-        return <AdminUsers />;
+        return userRole === 'admin' ? <AdminUsers /> : <AdminDashboard onNavigate={(tab) => setActiveTab(tab)} onOpenAddProperty={handleOpenAddProperty} />;
       case 'inquiries':
         return <AdminInquiries />;
+      case 'profile':
+        return <AdminProfile />;
       case 'settings':
         return <AdminSettings />;
       default:

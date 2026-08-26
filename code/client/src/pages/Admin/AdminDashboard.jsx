@@ -19,6 +19,10 @@ import {
 import './AdminDashboard.css';
 
 function AdminDashboard({ onNavigate, onOpenAddProperty }) {
+  const storedUser = localStorage.getItem('zillow_user');
+  const currentUser = storedUser ? JSON.parse(storedUser) : null;
+  const userRole = currentUser?.role || 'agent';
+
   // Mock data for recent listings
   const recentListings = [
     {
@@ -403,9 +407,11 @@ function AdminDashboard({ onNavigate, onOpenAddProperty }) {
             ))}
           </div>
 
-          <div className="p-3 bg-light rounded text-center mt-3">
-            <small className="text-muted">Need to manage permissions? Visit <button className="btn-link-sm" onClick={() => onNavigate('users')}>User Directory</button></small>
-          </div>
+          {userRole === 'admin' && (
+            <div className="p-3 bg-light rounded text-center mt-3">
+              <small className="text-muted">Need to manage permissions? Visit <button className="btn-link-sm" onClick={() => onNavigate('users')}>User Directory</button></small>
+            </div>
+          )}
         </div>
       </div>
     </div>

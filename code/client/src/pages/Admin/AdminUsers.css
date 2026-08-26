@@ -83,9 +83,23 @@
   color: #3730a3;
 }
 
+.role-admin {
+  background: #fef3c7;
+  color: #92400e;
+}
+
 .role-buyer {
   background: #f1f5f9;
   color: #475569;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin {
+  animation: spin 1s linear infinite;
 }
 
 .license-tag {
@@ -125,3 +139,53 @@
   color: #15803d;
   border-color: #bbf7d0;
 }
+
+.action-buttons-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.action-btn {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.action-btn.edit {
+  color: #0284c7;
+  background: #f0f9ff;
+  border-color: #bae6fd;
+}
+
+.action-btn.edit:hover {
+  background: #006aff;
+  color: #ffffff !important;
+  border-color: #006aff;
+}
+
+.action-btn.delete {
+  color: #ef4444;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.action-btn.delete:hover {
+  background: #ef4444;
+  color: #ffffff !important;
+  border-color: #ef4444;
+}
+
+.action-btn:hover svg {
+  color: #ffffff !important;
+}
+

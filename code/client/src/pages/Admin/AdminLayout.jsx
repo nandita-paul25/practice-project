@@ -14,7 +14,7 @@ import {
   ExternalLink,
   ChevronRight,
   ShieldCheck,
-  Plus
+  UserCheck
 } from 'lucide-react';
 import './AdminLayout.css';
 
@@ -23,12 +23,26 @@ const navItems = [
   { id: 'properties', label: 'Listings Management', icon: Building2, badge: '128' },
   { id: 'users', label: 'Users & Agents', icon: Users, badge: '45' },
   { id: 'inquiries', label: 'Leads & Inquiries', icon: MessageSquare, badge: '18' },
+  { id: 'profile', label: 'My Profile', icon: UserCheck },
   { id: 'settings', label: 'System Settings', icon: Settings },
 ];
 
 function AdminLayout({ activeTab, setActiveTab, children, onOpenAddProperty }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [showNotifications, setShowNotifications] = useState(false);
+
+  // Retrieve logged-in user from localStorage
+  const storedUser = localStorage.getItem('zillow_user');
+  const currentUser = storedUser ? JSON.parse(storedUser) : null;
+  const userRole = currentUser?.role || 'agent';
+
+  // Filter navigation items: 'users' tab is strictly for Admin
+  const filteredNavItems = navItems.filter((item) => {
+    if (item.id === 'users' && userRole !== 'admin') {
+      return false;
+    }
+    return true;
+  });
 
   const toggleSidebar = () => setSidebarOpen(!sidebarOpen);
 
@@ -39,7 +53,9 @@ function AdminLayout({ activeTab, setActiveTab, children, onOpenAddProperty }) {
         <div className="sidebar-header">
           <Link to="/" className="sidebar-brand">
             <span className="brand-icon">Z</span>
-            <span className="brand-text">Zillow<small className="admin-badge">ADMIN</small></span>
+            <span className="brand-text">
+              Zillow<small className="admin-badge">{userRole.toUpperCase()}</small>
+            </span>
           </Link>
           <button className="sidebar-toggle-btn d-lg-none" onClick={toggleSidebar} aria-label="Toggle Navigation">
             <X size={20} />
@@ -51,15 +67,15 @@ function AdminLayout({ activeTab, setActiveTab, children, onOpenAddProperty }) {
             <ShieldCheck size={22} />
           </div>
           <div className="admin-user-info">
-            <div className="admin-name">Master Admin</div>
-            <div className="admin-role">System Administrator</div>
+            <div className="admin-name">{currentUser?.name || (userRole === 'admin' ? 'Master Admin' : 'Agent User')}</div>
+            <div className="admin-role">{userRole === 'admin' ? 'System Administrator' : 'Real Estate Agent'}</div>
           </div>
         </div>
 
         <nav className="sidebar-nav">
           <div className="nav-section-title">MAIN NAVIGATION</div>
           <ul>
-            {navItems.map((item) => {
+            {filteredNavItems.map((item) => {
               const Icon = item.icon;
               const isActive = activeTab === item.id;
               return (
@@ -80,7 +96,7 @@ function AdminLayout({ activeTab, setActiveTab, children, onOpenAddProperty }) {
           <div className="nav-section-title mt-4">QUICK ACTIONS</div>
           <div className="sidebar-quick-actions">
             <button className="quick-add-btn" onClick={onOpenAddProperty}>
-              <Plus size={16} />
+              {/* <Plus size={16} /> */}
               <span>Add Listing</span>
             </button>
             <Link to="/" className="quick-site-btn" target="_blank">
@@ -95,7 +111,14 @@ function AdminLayout({ activeTab, setActiveTab, children, onOpenAddProperty }) {
             <span className="pulse-dot"></span>
             <span>API Server: <strong>Online</strong></span>
           </div>
-          <button className="logout-btn">
+          <button 
+            className="logout-btn"
+            onClick={() => {
+              localStorage.removeItem('zillow_token');
+              localStorage.removeItem('zillow_user');
+              window.location.href = '/';
+            }}
+          >
             <LogOut size={16} />
             <span>Logout</span>
           </button>

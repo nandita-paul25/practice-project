@@ -71,3 +71,21 @@ button {
 ::-webkit-scrollbar-thumb:hover {
   background: #aaa;
 }
+
+/* Global Button Hover Text & Icon Contrast Safeguard */
+.btn-primary:hover,
+.btn-primary-custom:hover,
+.btn-add-user:hover,
+.btn-add-property:hover,
+.action-btn:hover {
+  color: #ffffff !important;
+}
+
+.btn-primary:hover svg,
+.btn-primary-custom:hover svg,
+.btn-add-user:hover svg,
+.btn-add-property:hover svg,
+.action-btn:hover svg {
+  color: #ffffff !important;
+}
+

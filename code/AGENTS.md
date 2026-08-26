@@ -108,3 +108,5 @@ When working on this repository, follow these rules:
    - Design MongoDB models using Mongoose for Property listings, Users, Saved Homes, and Inquiries.
    - Maintain consistent API JSON response structures across all endpoints.
 5. **No Breaking Changes**: Preserve existing page routes and component structure when adding new features or backend integrations.
+6. **Mandatory Documentation Synchronization**: Whenever any new feature, functionality, API endpoint, schema change, or UI component is added or modified in the codebase, the AI Agent **MUST ALWAYS** update [`PROJECT_DOCUMENTATION.md`](file:///Users/eiplmacmini/Desktop/documents/projects-new/real-estate/practice-project/code/PROJECT_DOCUMENTATION.md) (specifically Section 10 - Continuous Updates & Feature Change Log, as well as updating relevant schema and API endpoint sections). This keeps the documentation fully accurate and complete for future reference.
+
