@@ -268,6 +268,8 @@ API_ENDPOINTS.PROPERTIES.DETAILS(id);// GET /api/properties/:id
 | **2026-08-26** | **Profile Update Existing User Fix** | `AdminProfile.jsx`, `AdminLogin.jsx` | Fixed Profile submit to always send REST API update request for existing MongoDB account instead of local mock session fallback. |
 | **2026-08-26** | **Button Hover Contrast Fix** | `index.css`, `AdminUsers.css`, `AdminUsers.jsx` | Fixed button text visibility on hover across Admin portal table action buttons and primary controls by enforcing clean white text and SVG icon contrast (`#ffffff !important`). |
 | **2026-08-26** | **Root .gitignore Created** | `.gitignore` | Created comprehensive root `.gitignore` ignoring `node_modules`, `.env`, build artifacts (`dist/`), logs, and OS system files. |
+| **2026-08-26** | **Git Cache Cleaned (`node_modules`)** | `.gitignore`, Git Repository | Executed `git rm -r --cached .` to remove tracked `node_modules` from Git index without deleting local files. |
+
 
 
 
