@@ -24,13 +24,34 @@ import {
 import { API_ENDPOINTS } from '../../config/apiConfig';
 import './AdminUsers.css';
 
-function AdminUsers() {
+function AdminUsers({ globalSearch = '', setGlobalSearch }) {
   const [usersList, setUsersList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
   const [roleFilter, setRoleFilter] = useState('All');
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(globalSearch || '');
+
+  // Synchronize with global search from top header
+  useEffect(() => {
+    if (globalSearch !== undefined) {
+      setSearchQuery(globalSearch);
+    }
+  }, [globalSearch]);
+
+  const handleSearchChange = (val) => {
+    setSearchQuery(val);
+    if (setGlobalSearch) {
+      setGlobalSearch(val);
+    }
+  };
+
+  const handleClearSearch = () => {
+    setSearchQuery('');
+    if (setGlobalSearch) {
+      setGlobalSearch('');
+    }
+  };
 
   // Modal State for Add/Edit
   const [showModal, setShowModal] = useState(false);
@@ -177,6 +198,10 @@ function AdminUsers() {
     return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
   };
 
+  const agentsCount = usersList.filter((u) => u.role === 'agent').length;
+  const buyersCount = usersList.filter((u) => u.role === 'buyer').length;
+  const adminsCount = usersList.filter((u) => u.role === 'admin').length;
+
   const filteredUsers = usersList.filter((u) => {
     const matchesRole =
       roleFilter === 'All' ||
@@ -184,16 +209,34 @@ function AdminUsers() {
       (roleFilter === 'Buyers' && u.role === 'buyer') ||
       (roleFilter === 'Admins' && u.role === 'admin');
 
-    const name = u.name || '';
-    const email = u.email || '';
+    if (!matchesRole) return false;
+    if (!searchQuery || !searchQuery.trim()) return true;
+
+    const term = searchQuery.trim().toLowerCase();
+    const cleanTerm = term.replace(/[^a-z0-9]/gi, '');
+
+    const name = (u.name || '').toLowerCase();
+    const email = (u.email || '').toLowerCase();
     const phone = u.phone || '';
+    const cleanPhone = phone.replace(/\D/g, '');
+    const license = (u.licenseNumber || '').toLowerCase();
+    const cleanLicense = license.replace(/[^a-z0-9]/gi, '');
+    const role = (u.role || '').toLowerCase();
+    const id = (u._id || '').toLowerCase();
 
-    const matchesSearch =
-      name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      phone.includes(searchQuery);
-
-    return matchesRole && matchesSearch;
+    return (
+      name.includes(term) ||
+      email.includes(term) ||
+      phone.toLowerCase().includes(term) ||
+      (cleanTerm.length > 0 && cleanPhone.includes(cleanTerm)) ||
+      license.includes(term) ||
+      (cleanTerm.length > 0 && cleanLicense.includes(cleanTerm)) ||
+      role.includes(term) ||
+      (term === 'agent' && role === 'agent') ||
+      (term === 'buyer' && role === 'buyer') ||
+      (term === 'admin' && role === 'admin') ||
+      id.includes(term)
+    );
   });
 
   return (
@@ -217,6 +260,61 @@ function AdminUsers() {
         </div>
       </div>
 
+      {/* Summary KPI Cards */}
+      <div className="kpi-grid mb-3">
+        <div className="kpi-card">
+          <div className="kpi-header">
+            <span className="kpi-title">Total Registered Accounts</span>
+            <div className="kpi-icon icon-blue">
+              <Users size={20} />
+            </div>
+          </div>
+          <div className="kpi-value">{loading ? '...' : usersList.length}</div>
+          <div className="kpi-footer text-muted">
+            <span>Live database count</span>
+          </div>
+        </div>
+
+        <div className="kpi-card">
+          <div className="kpi-header">
+            <span className="kpi-title">Premier Agents</span>
+            <div className="kpi-icon icon-indigo">
+              <ShieldCheck size={20} />
+            </div>
+          </div>
+          <div className="kpi-value">{loading ? '...' : agentsCount}</div>
+          <div className="kpi-footer text-success">
+            <span>Verified Agents</span>
+          </div>
+        </div>
+
+        <div className="kpi-card">
+          <div className="kpi-header">
+            <span className="kpi-title">Buyers & Renters</span>
+            <div className="kpi-icon icon-green">
+              <User size={20} />
+            </div>
+          </div>
+          <div className="kpi-value">{loading ? '...' : buyersCount}</div>
+          <div className="kpi-footer text-muted">
+            <span>Active Platform Users</span>
+          </div>
+        </div>
+
+        <div className="kpi-card">
+          <div className="kpi-header">
+            <span className="kpi-title">System Administrators</span>
+            <div className="kpi-icon icon-amber">
+              <Lock size={20} />
+            </div>
+          </div>
+          <div className="kpi-value">{loading ? '...' : adminsCount}</div>
+          <div className="kpi-footer text-muted">
+            <span>Full Control Access</span>
+          </div>
+        </div>
+      </div>
+
       {/* Success / Error Alerts */}
       {error && (
         <div className="alert alert-danger py-2 px-3 small rounded-3 mb-3">
@@ -232,13 +330,18 @@ function AdminUsers() {
       {/* Filter Controls */}
       <div className="table-controls-card">
         <div className="filter-pills">
-          {['All', 'Agents', 'Buyers', 'Admins'].map((role) => (
+          {[
+            { label: 'All', count: usersList.length },
+            { label: 'Agents', count: agentsCount },
+            { label: 'Buyers', count: buyersCount },
+            { label: 'Admins', count: adminsCount },
+          ].map(({ label, count }) => (
             <button
-              key={role}
-              className={`filter-pill-btn ${roleFilter === role ? 'active' : ''}`}
-              onClick={() => setRoleFilter(role)}
+              key={label}
+              className={`filter-pill-btn ${roleFilter === label ? 'active' : ''}`}
+              onClick={() => setRoleFilter(label)}
             >
-              {role}
+              {label} <span className="badge bg-secondary ms-1">{loading ? '...' : count}</span>
             </button>
           ))}
         </div>
@@ -247,10 +350,20 @@ function AdminUsers() {
           <Search size={16} className="search-icon" />
           <input
             type="text"
-            placeholder="Search by name, email, phone..."
+            placeholder="Search by name, email, phone, license, role..."
             value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
+            onChange={(e) => handleSearchChange(e.target.value)}
           />
+          {searchQuery && (
+            <button
+              type="button"
+              className="clear-search-btn"
+              onClick={handleClearSearch}
+              title="Clear search"
+            >
+              <XCircle size={16} />
+            </button>
+          )}
         </div>
       </div>
 
@@ -263,7 +376,18 @@ function AdminUsers() {
           </div>
         ) : filteredUsers.length === 0 ? (
           <div className="text-center py-5 text-muted">
-            <p className="mb-0">No registered users found in database.</p>
+            <p className="mb-2 fw-semibold">
+              {searchQuery
+                ? `No registered users found matching "${searchQuery}".`
+                : roleFilter !== 'All'
+                ? `No accounts found in "${roleFilter}" role.`
+                : 'No registered users found in database.'}
+            </p>
+            {searchQuery && (
+              <button className="btn btn-sm btn-outline-primary rounded-pill px-3 mt-1" onClick={handleClearSearch}>
+                Clear Search Filter
+              </button>
+            )}
           </div>
         ) : (
           <div className="table-responsive">

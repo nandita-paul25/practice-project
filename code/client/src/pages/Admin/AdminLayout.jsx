@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -16,25 +16,42 @@ import {
   ShieldCheck,
   UserCheck
 } from 'lucide-react';
+import { API_ENDPOINTS } from '../../config/apiConfig';
 import './AdminLayout.css';
 
-const navItems = [
-  { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { id: 'properties', label: 'Listings Management', icon: Building2, badge: '128' },
-  { id: 'users', label: 'Users & Agents', icon: Users, badge: '45' },
-  { id: 'inquiries', label: 'Leads & Inquiries', icon: MessageSquare, badge: '18' },
-  { id: 'profile', label: 'My Profile', icon: UserCheck },
-  { id: 'settings', label: 'System Settings', icon: Settings },
-];
-
-function AdminLayout({ activeTab, setActiveTab, children, onOpenAddProperty }) {
+function AdminLayout({ activeTab, setActiveTab, children, onOpenAddProperty, globalSearch = '', setGlobalSearch }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [userCountBadge, setUserCountBadge] = useState(null);
 
   // Retrieve logged-in user from localStorage
   const storedUser = localStorage.getItem('zillow_user');
   const currentUser = storedUser ? JSON.parse(storedUser) : null;
   const userRole = currentUser?.role || 'agent';
+
+  useEffect(() => {
+    const fetchUserBadge = async () => {
+      try {
+        const response = await fetch(API_ENDPOINTS.AUTH.GET_ALL_USERS);
+        if (response.ok) {
+          const data = await response.json();
+          setUserCountBadge(data.length);
+        }
+      } catch (err) {
+        console.error('Failed to fetch user badge count:', err);
+      }
+    };
+    fetchUserBadge();
+  }, []);
+
+  const navItems = [
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'properties', label: 'Listings Management', icon: Building2, badge: '128' },
+    { id: 'users', label: 'Users & Agents', icon: Users, badge: userCountBadge !== null ? String(userCountBadge) : '...' },
+    { id: 'inquiries', label: 'Leads & Inquiries', icon: MessageSquare, badge: '18' },
+    { id: 'profile', label: 'My Profile', icon: UserCheck },
+    { id: 'settings', label: 'System Settings', icon: Settings },
+  ];
 
   // Filter navigation items: 'users' tab is strictly for Admin
   const filteredNavItems = navItems.filter((item) => {
@@ -139,7 +156,19 @@ function AdminLayout({ activeTab, setActiveTab, children, onOpenAddProperty }) {
                 type="text"
                 placeholder="Search listings, users, MLS IDs, address..."
                 className="header-search-input"
+                value={globalSearch}
+                onChange={(e) => setGlobalSearch && setGlobalSearch(e.target.value)}
               />
+              {globalSearch && (
+                <button
+                  type="button"
+                  className="header-clear-search"
+                  onClick={() => setGlobalSearch && setGlobalSearch('')}
+                  title="Clear search"
+                >
+                  <X size={16} />
+                </button>
+              )}
             </div>
           </div>
 

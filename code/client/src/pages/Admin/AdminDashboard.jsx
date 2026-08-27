@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Building2,
   Users,
@@ -16,12 +16,34 @@ import {
   Eye,
   Star
 } from 'lucide-react';
+import { API_ENDPOINTS } from '../../config/apiConfig';
 import './AdminDashboard.css';
 
 function AdminDashboard({ onNavigate, onOpenAddProperty }) {
   const storedUser = localStorage.getItem('zillow_user');
   const currentUser = storedUser ? JSON.parse(storedUser) : null;
   const userRole = currentUser?.role || 'agent';
+
+  const [usersCount, setUsersCount] = useState({ total: 0, agents: 0 });
+  const [loadingUsers, setLoadingUsers] = useState(true);
+
+  useEffect(() => {
+    const fetchUserStats = async () => {
+      try {
+        const response = await fetch(API_ENDPOINTS.AUTH.GET_ALL_USERS);
+        if (response.ok) {
+          const users = await response.json();
+          const agents = users.filter((u) => u.role === 'agent').length;
+          setUsersCount({ total: users.length, agents });
+        }
+      } catch (err) {
+        console.error('Failed to fetch user stats:', err);
+      } finally {
+        setLoadingUsers(false);
+      }
+    };
+    fetchUserStats();
+  }, []);
 
   // Mock data for recent listings
   const recentListings = [
@@ -181,10 +203,10 @@ function AdminDashboard({ onNavigate, onOpenAddProperty }) {
               <Users size={20} />
             </div>
           </div>
-          <div className="kpi-value">45</div>
+          <div className="kpi-value">{loadingUsers ? '...' : usersCount.agents}</div>
           <div className="kpi-footer text-muted">
             <CheckCircle2 size={14} />
-            <span>98.2% Satisfaction score</span>
+            <span>{usersCount.total} Total Registered Accounts</span>
           </div>
         </div>
       </div>

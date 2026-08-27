@@ -10,6 +10,7 @@ import AdminSettings from './AdminSettings';
 function Admin() {
   const [activeTab, setActiveTab] = useState('dashboard');
   const [isPropertyModalOpen, setIsPropertyModalOpen] = useState(false);
+  const [globalSearch, setGlobalSearch] = useState('');
 
   // Retrieve user role from session
   const storedUser = localStorage.getItem('zillow_user');
@@ -41,7 +42,11 @@ function Admin() {
           />
         );
       case 'users':
-        return userRole === 'admin' ? <AdminUsers /> : <AdminDashboard onNavigate={(tab) => setActiveTab(tab)} onOpenAddProperty={handleOpenAddProperty} />;
+        return userRole === 'admin' ? (
+          <AdminUsers globalSearch={globalSearch} setGlobalSearch={setGlobalSearch} />
+        ) : (
+          <AdminDashboard onNavigate={(tab) => setActiveTab(tab)} onOpenAddProperty={handleOpenAddProperty} />
+        );
       case 'inquiries':
         return <AdminInquiries />;
       case 'profile':
@@ -63,6 +68,8 @@ function Admin() {
       activeTab={activeTab}
       setActiveTab={setActiveTab}
       onOpenAddProperty={handleOpenAddProperty}
+      globalSearch={globalSearch}
+      setGlobalSearch={setGlobalSearch}
     >
       {renderActiveView()}
     </AdminLayout>

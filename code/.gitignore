@@ -44,3 +44,5 @@ lerna-debug.log*
 # Temporary files & scratch
 tmp/
 scratch/
+server/db-backup/
+db-backup/

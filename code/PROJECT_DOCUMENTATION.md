@@ -269,6 +269,11 @@ API_ENDPOINTS.PROPERTIES.DETAILS(id);// GET /api/properties/:id
 | **2026-08-26** | **Button Hover Contrast Fix** | `index.css`, `AdminUsers.css`, `AdminUsers.jsx` | Fixed button text visibility on hover across Admin portal table action buttons and primary controls by enforcing clean white text and SVG icon contrast (`#ffffff !important`). |
 | **2026-08-26** | **Root .gitignore Created** | `.gitignore` | Created comprehensive root `.gitignore` ignoring `node_modules`, `.env`, build artifacts (`dist/`), logs, and OS system files. |
 | **2026-08-26** | **Git Cache Cleaned (`node_modules`)** | `.gitignore`, Git Repository | Executed `git rm -r --cached .` to remove tracked `node_modules` from Git index without deleting local files. |
+| **2026-08-26** | **Local DB Backup Directory Created** | `server/db-backup/`, `.gitignore` | Dumped MongoDB `real-estate-db` into local `server/db-backup/` directory and added `server/db-backup/` to `.gitignore`. |
+| **2026-08-27** | **Dynamic Admin User & Agent Counts** | `AdminUsers.jsx`, `AdminDashboard.jsx`, `AdminLayout.jsx` | Updated `/admin` page to dynamically fetch live MongoDB user/agent counts: added summary KPI cards & role filter pill badges in `AdminUsers`, dynamic agent & account counters on `AdminDashboard` KPI cards, and live nav item badge in `AdminLayout` sidebar. |
+| **2026-08-27** | **User & Agent Search Functionality** | `AdminUsers.jsx`, `AdminLayout.jsx`, `Admin.jsx` | Implemented search across Name, Email, Phone, License Number, Account Role, and MongoDB ID, complete with inline clear search button, empty results state, and synchronization with top header search bar. |
+| **2026-08-27** | **Search Bar Layout Positioning Fix** | `AdminUsers.css`, `AdminLayout.css`, `AdminUsers.jsx`, `AdminLayout.jsx` | Fixed CSS layout bug where clear button expanded search box containers by enforcing absolute positioning (`.clear-search-btn` and `.header-clear-search`). |
+
 
 
 
