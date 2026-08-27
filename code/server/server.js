@@ -3,15 +3,17 @@ import dotenv from "dotenv";
 import cors from "cors";
 import connectDB from "./config/db.js";
 import { seedDefaultAdmin } from "./config/seedAdmin.js";
+import { seedSampleProperties } from "./config/seedProperties.js";
 import authRoutes from "./routes/authRoutes.js";
 import propertyRoutes from "./routes/propertyRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 dotenv.config();
 
-// Connect to Database & Seed Default Admin
-connectDB().then(() => {
-  seedDefaultAdmin();
+// Connect to Database & Seed Default Admin & Properties
+connectDB().then(async () => {
+  await seedDefaultAdmin();
+  await seedSampleProperties();
 });
 
 const app = express();

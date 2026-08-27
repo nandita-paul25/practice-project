@@ -1,10 +1,14 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import { PropertyCard } from './PropertyCard';
 import { ChevronRight } from 'lucide-react';
 import './Property.css';
 
 export const PropertySection = ({ title, subtitle, properties, onSelectProperty }) => {
+  const isRentalSection = title && title.toLowerCase().includes('rental');
+  const targetRoute = isRentalSection ? '/rent' : '/buy';
+
   return (
     <section className="py-5">
       <Container>
@@ -13,9 +17,9 @@ export const PropertySection = ({ title, subtitle, properties, onSelectProperty 
             <h2 className="fw-bold text-dark mb-1">{title}</h2>
             {subtitle && <p className="text-muted mb-0 fs-6">{subtitle}</p>}
           </div>
-          <a href="#see-all" className="text-decoration-none fw-semibold text-primary d-flex align-items-center gap-1">
+          <Link to={targetRoute} className="text-decoration-none fw-semibold text-primary d-flex align-items-center gap-1">
             See all listings <ChevronRight size={18} />
-          </a>
+          </Link>
         </div>
 
         <Row xs={1} sm={2} md={3} lg={4} className="g-4">

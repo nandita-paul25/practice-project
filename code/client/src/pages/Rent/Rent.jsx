@@ -1,69 +1,94 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Row, Col, Form, InputGroup, Button as BsButton } from 'react-bootstrap';
 import { Navbar } from '../../components/navbar/Navbar';
 import { PropertyCard } from '../../components/property/PropertyCard';
 import { AuthModal } from '../../components/auth/AuthModal';
 import { Search, SlidersHorizontal, MapPin } from 'lucide-react';
+import { API_ENDPOINTS } from '../../config/apiConfig';
 import './Rent.css';
-
-const RENT_PROPERTIES = [
-  {
-    id: 2001,
-    price: 3400,
-    beds: 2,
-    baths: 2,
-    sqft: 1100,
-    address: '55 Wall Street Apt 14B, New York, NY 10005',
-    image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&q=80',
-    status: 'RENTAL',
-    broker: 'ZILLOW RENTALS',
-    mapTop: '40%',
-    mapLeft: '35%'
-  },
-  {
-    id: 2002,
-    price: 2450,
-    beds: 1,
-    baths: 1,
-    sqft: 850,
-    address: '1200 Grand Ave Unit 402, Chicago, IL 60611',
-    image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
-    status: 'RENTAL',
-    broker: 'ZILLOW RENTALS',
-    mapTop: '60%',
-    mapLeft: '60%'
-  },
-  {
-    id: 2003,
-    price: 4100,
-    beds: 3,
-    baths: 2,
-    sqft: 1500,
-    address: '450 Sutter St #801, San Francisco, CA 94108',
-    image: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&q=80',
-    status: 'RENTAL',
-    broker: 'ZILLOW RENTALS',
-    mapTop: '30%',
-    mapLeft: '70%'
-  },
-  {
-    id: 2004,
-    price: 2900,
-    beds: 2,
-    baths: 2,
-    sqft: 1250,
-    address: '780 NW 1st Ave, Miami, FL 33136',
-    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80',
-    status: 'RENTAL',
-    broker: 'ZILLOW RENTALS',
-    mapTop: '70%',
-    mapLeft: '45%'
-  }
-];
 
 export const Rent = () => {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [activePinId, setActivePinId] = useState(null);
+  const [properties, setProperties] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchRentProperties = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(API_ENDPOINTS.PROPERTIES.BASE);
+        if (response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data) && data.length > 0) {
+            // Filter for rent properties
+            const forRent = data.filter(item => item.listingStatus === 'For Rent');
+            const targetData = forRent.length > 0 ? forRent : data;
+
+            const mapPositions = [
+              { top: '40%', left: '35%' },
+              { top: '60%', left: '60%' },
+              { top: '30%', left: '70%' },
+              { top: '70%', left: '45%' },
+              { top: '25%', left: '40%' },
+              { top: '50%', left: '25%' },
+              { top: '65%', left: '75%' },
+              { top: '35%', left: '55%' },
+            ];
+
+            const formatted = targetData.map((item, idx) => ({
+              id: item._id,
+              price: item.price,
+              beds: item.bedrooms || 2,
+              baths: item.bathrooms || 2,
+              sqft: item.sqft || 1100,
+              address: `${item.address}, ${item.city}, ${item.state} ${item.zipCode}`,
+              image: item.images && item.images.length > 0 ? item.images[0] : 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&q=80',
+              status: 'RENTAL',
+              broker: item.agent?.name ? item.agent.name.toUpperCase() : 'ZILLOW RENTALS',
+              mapTop: mapPositions[idx % mapPositions.length].top,
+              mapLeft: mapPositions[idx % mapPositions.length].left
+            }));
+
+            setProperties(formatted);
+            setLoading(false);
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('Failed to fetch rent properties from API:', err);
+      }
+
+      // LocalStorage Fallback
+      const stored = localStorage.getItem('zillow_properties_list');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const formattedLocal = parsed.map((item, idx) => ({
+              id: item.id || item.rawId,
+              price: item.numericPrice || 3200,
+              beds: Number(item.beds) || 2,
+              baths: Number(item.baths) || 2,
+              sqft: Number(item.sqft?.toString().replace(/,/g, '')) || 1100,
+              address: item.location || item.title,
+              image: item.image,
+              status: 'RENTAL',
+              broker: (item.agent || 'ZILLOW RENTALS').toUpperCase(),
+              mapTop: `${35 + (idx * 14) % 45}%`,
+              mapLeft: `${30 + (idx * 20) % 55}%`
+            }));
+            setProperties(formattedLocal);
+          }
+        } catch (e) {
+          console.error('Error parsing local properties:', e);
+        }
+      }
+      setLoading(false);
+    };
+
+    fetchRentProperties();
+  }, []);
 
   return (
     <div className="rent-page">
@@ -122,7 +147,7 @@ export const Rent = () => {
           />
 
           {/* Map Rental Price Pins */}
-          {RENT_PROPERTIES.map((prop) => (
+          {properties.map((prop) => (
             <div 
               key={prop.id}
               className={`rent-price-pin ${activePinId === prop.id ? 'active' : ''}`}
@@ -139,11 +164,11 @@ export const Rent = () => {
         <div className="rent-cards-side">
           <div className="d-flex justify-content-between align-items-center mb-3">
             <h4 className="fw-bold text-dark mb-0">Rental Properties</h4>
-            <span className="text-muted small">Showing {RENT_PROPERTIES.length} rentals</span>
+            <span className="text-muted small">Showing {properties.length} rentals</span>
           </div>
 
           <Row xs={1} sm={2} className="g-3">
-            {RENT_PROPERTIES.map((property) => (
+            {properties.map((property) => (
               <Col key={property.id}>
                 <div 
                   onMouseEnter={() => setActivePinId(property.id)}

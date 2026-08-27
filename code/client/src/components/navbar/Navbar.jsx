@@ -1,16 +1,27 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Offcanvas, Nav } from 'react-bootstrap';
+import { Offcanvas, Nav, Badge } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import { Home, Menu, User, Heart, LogOut, Shield, Briefcase, ChevronDown, LayoutDashboard } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { getSavedHomes, subscribeWishlist } from '../../utils/wishlistService';
 import './Navbar.css';
 
 export const Navbar = ({ onOpenAuth }) => {
   const [showDrawer, setShowDrawer] = useState(false);
   const [user, setUser] = useState(null);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [savedCount, setSavedCount] = useState(() => getSavedHomes().length);
   const profileRef = useRef(null);
   const navigate = useNavigate();
+
+  // Subscribe to wishlist updates
+  useEffect(() => {
+    setSavedCount(getSavedHomes().length);
+    const unsubscribe = subscribeWishlist((list) => {
+      setSavedCount(list.length);
+    });
+    return () => unsubscribe();
+  }, []);
 
   // Check logged in user from localStorage
   useEffect(() => {
@@ -91,8 +102,13 @@ export const Navbar = ({ onOpenAuth }) => {
             <Link to="/advertise" className="header-nav-link">Advertise</Link>
             <Link to="/help" className="header-nav-link">Help</Link>
             <Link to="/saved" className="header-nav-link d-flex align-items-center gap-1">
-              <Heart size={16} />
+              <Heart size={16} fill={savedCount > 0 ? '#e0245e' : 'none'} color={savedCount > 0 ? '#e0245e' : 'currentColor'} />
               <span>Saved</span>
+              {savedCount > 0 && (
+                <Badge bg="danger" className="rounded-pill px-2 py-1 fs-11 ms-1">
+                  {savedCount}
+                </Badge>
+              )}
             </Link>
           </nav>
 

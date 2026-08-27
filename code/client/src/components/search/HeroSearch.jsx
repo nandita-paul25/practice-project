@@ -1,14 +1,24 @@
 import React, { useState } from 'react';
 import { Form, InputGroup, Nav, Button as BsButton } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import './HeroSearch.css';
 
 export const HeroSearch = () => {
   const [activeTab, setActiveTab] = useState('buy');
   const [query, setQuery] = useState('');
+  const navigate = useNavigate();
 
   const handleSearch = (e) => {
     e.preventDefault();
+    const route = activeTab === 'rent' ? '/rent' : activeTab === 'sell' ? '/sell' : '/buy';
+    navigate(`${route}?search=${encodeURIComponent(query)}`);
+  };
+
+  const handleCityClick = (city) => {
+    setQuery(city);
+    const route = activeTab === 'rent' ? '/rent' : activeTab === 'sell' ? '/sell' : '/buy';
+    navigate(`${route}?search=${encodeURIComponent(city)}`);
   };
 
   return (
@@ -78,7 +88,7 @@ export const HeroSearch = () => {
             key={city} 
             className="badge rounded-pill bg-white bg-opacity-25 text-white px-3 py-2 fw-normal cursor-pointer"
             style={{ cursor: 'pointer', backdropFilter: 'blur(4px)' }}
-            onClick={() => setQuery(city)}
+            onClick={() => handleCityClick(city)}
           >
             {city}
           </span>

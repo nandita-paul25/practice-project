@@ -1,14 +1,37 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Card, Badge } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
 import { Heart } from 'lucide-react';
+import { isHomeSaved, toggleSavedHome, subscribeWishlist } from '../../utils/wishlistService';
 import './Property.css';
 
 export const PropertyCard = ({ property, onClick }) => {
-  const [isSaved, setIsSaved] = useState(false);
+  const navigate = useNavigate();
+  const propId = property ? (property.id || property._id) : null;
+  const [isSaved, setIsSaved] = useState(() => isHomeSaved(propId));
+
+  useEffect(() => {
+    setIsSaved(isHomeSaved(propId));
+    const unsubscribe = subscribeWishlist(() => {
+      setIsSaved(isHomeSaved(propId));
+    });
+    return () => unsubscribe();
+  }, [propId]);
+
+  const handleCardClick = () => {
+    if (onClick) {
+      onClick(property);
+    } else if (propId) {
+      navigate(`/property/${propId}`);
+    }
+  };
 
   const toggleSave = (e) => {
     e.stopPropagation();
-    setIsSaved(!isSaved);
+    if (property) {
+      const newStatus = toggleSavedHome(property);
+      setIsSaved(newStatus);
+    }
   };
 
   const getBadgeBg = (status) => {
@@ -22,7 +45,7 @@ export const PropertyCard = ({ property, onClick }) => {
   return (
     <Card 
       className="h-100 shadow-sm border-1 rounded-3 overflow-hidden property-card" 
-      onClick={() => onClick && onClick(property)}
+      onClick={handleCardClick}
     >
       <div className="position-relative overflow-hidden" style={{ height: '220px' }}>
         <Card.Img 
@@ -44,7 +67,7 @@ export const PropertyCard = ({ property, onClick }) => {
           onClick={toggleSave}
           aria-label="Save home"
         >
-          <Heart size={18} fill={isSaved ? '#e0245e' : 'none'} />
+          <Heart size={18} fill={isSaved ? '#e0245e' : 'none'} color={isSaved ? '#e0245e' : 'currentColor'} />
         </button>
       </div>
 

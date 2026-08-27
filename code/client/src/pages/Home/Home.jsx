@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Card } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import { Navbar } from '../../components/navbar/Navbar';
 import { HeroSearch } from '../../components/search/HeroSearch';
 import { FeatureCards } from '../../components/property/FeatureCards';
@@ -8,102 +9,8 @@ import { MapPreviewModal } from '../../components/map/MapPreviewModal';
 import { AuthModal } from '../../components/auth/AuthModal';
 import { Footer } from '../../components/footer/Footer';
 import { BookOpen, TrendingUp, ShieldCheck, ArrowRight } from 'lucide-react';
+import { API_ENDPOINTS } from '../../config/apiConfig';
 import './Home.css';
-
-// Mock listings data
-const SAMPLE_PROPERTIES = [
-  {
-    id: 1,
-    price: 685000,
-    beds: 4,
-    baths: 3,
-    sqft: 2450,
-    address: '742 Evergreen Terrace, Springfield, OR 97477',
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80',
-    status: 'FOR SALE',
-    broker: 'REALTY ONE GROUP'
-  },
-  {
-    id: 2,
-    price: 1250000,
-    beds: 5,
-    baths: 4.5,
-    sqft: 3800,
-    address: '1042 Ocean Drive, Malibu, CA 90265',
-    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80',
-    status: 'NEW',
-    broker: 'COMPASS REAL ESTATE'
-  },
-  {
-    id: 3,
-    price: 495000,
-    beds: 3,
-    baths: 2,
-    sqft: 1820,
-    address: '389 Pine Street, Austin, TX 78701',
-    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80',
-    status: 'PRICE CUT',
-    broker: 'KELLER WILLIAMS'
-  },
-  {
-    id: 4,
-    price: 890000,
-    beds: 4,
-    baths: 3.5,
-    sqft: 2900,
-    address: '210 Beacon Hill Ave, Boston, MA 02108',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80',
-    status: 'FOR SALE',
-    broker: 'COLDWELL BANKER'
-  }
-];
-
-const RENTAL_PROPERTIES = [
-  {
-    id: 101,
-    price: 3200,
-    beds: 2,
-    baths: 2,
-    sqft: 1100,
-    address: '55 Wall Street Apt 14B, New York, NY 10005',
-    image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&q=80',
-    status: 'RENTAL',
-    broker: 'ZILLOW RENTALS'
-  },
-  {
-    id: 102,
-    price: 2450,
-    beds: 1,
-    baths: 1,
-    sqft: 850,
-    address: '1200 Grand Ave Unit 402, Chicago, IL 60611',
-    image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80',
-    status: 'RENTAL',
-    broker: 'ZILLOW RENTALS'
-  },
-  {
-    id: 103,
-    price: 4100,
-    beds: 3,
-    baths: 2,
-    sqft: 1500,
-    address: '450 Sutter St #801, San Francisco, CA 94108',
-    image: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=600&q=80',
-    status: 'RENTAL',
-    broker: 'ZILLOW RENTALS'
-  },
-  {
-    id: 104,
-    price: 2900,
-    beds: 2,
-    baths: 2,
-    sqft: 1250,
-    address: '780 NW 1st Ave, Miami, FL 33136',
-    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=600&q=80',
-    status: 'RENTAL',
-    broker: 'ZILLOW RENTALS'
-  }
-];
 
 const ARTICLES = [
   {
@@ -131,6 +38,93 @@ const ARTICLES = [
 
 export const Home = () => {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [homesForYou, setHomesForYou] = useState([]);
+  const [rentalHomes, setRentalHomes] = useState([]);
+
+  useEffect(() => {
+    const fetchAdminProperties = async () => {
+      try {
+        const response = await fetch(API_ENDPOINTS.PROPERTIES.BASE);
+        if (response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data) && data.length > 0) {
+            const formatted = data.map((item) => ({
+              id: item._id,
+              price: item.price,
+              beds: item.bedrooms || 3,
+              baths: item.bathrooms || 2,
+              sqft: item.sqft || 2000,
+              address: `${item.address}, ${item.city}, ${item.state} ${item.zipCode}`,
+              image: item.images && item.images.length > 0 ? item.images[0] : 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80',
+              status: (item.listingStatus || 'FOR SALE').toUpperCase(),
+              broker: item.agent?.name ? item.agent.name.toUpperCase() : 'ZILLOW PREMIER AGENT',
+              createdAt: item.createdAt || new Date().toISOString()
+            }));
+
+            // Sort newest created properties first (Recent items first)
+            formatted.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            // Filter sale/active properties for "Homes For You"
+            const saleProps = formatted.filter(p => p.status === 'FOR SALE' || p.status === 'PENDING' || p.status === 'ACTIVE');
+            // Filter rental properties for "Trending Rental Homes"
+            const rentProps = formatted.filter(p => p.status === 'FOR RENT' || p.type === 'FOR RENT');
+
+            if (saleProps.length > 0) {
+              setHomesForYou(saleProps.slice(0, 4));
+            } else {
+              setHomesForYou(formatted.slice(0, 4));
+            }
+
+            if (rentProps.length > 0) {
+              setRentalHomes(rentProps.slice(0, 4));
+            } else {
+              setRentalHomes(formatted.slice(0, 4));
+            }
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('API fetch failed, checking local storage for admin properties:', err);
+      }
+
+      // LocalStorage Fallback
+      const stored = localStorage.getItem('zillow_properties_list');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const formattedLocal = parsed.map((item) => ({
+              id: item.id || item.rawId,
+              price: item.numericPrice || 500000,
+              beds: Number(item.beds) || 3,
+              baths: Number(item.baths) || 2,
+              sqft: Number(item.sqft?.toString().replace(/,/g, '')) || 2000,
+              address: item.location || item.title,
+              image: item.image,
+              status: (item.type || 'FOR SALE').toUpperCase(),
+              broker: (item.agent || 'ZILLOW PREMIER AGENT').toUpperCase()
+            }));
+
+            const salePropsLocal = formattedLocal.filter(p => p.status === 'FOR SALE' || p.status === 'ACTIVE');
+            const rentPropsLocal = formattedLocal.filter(p => p.status === 'FOR RENT');
+
+            if (salePropsLocal.length > 0) setHomesForYou(salePropsLocal.slice(0, 4));
+            else setHomesForYou(formattedLocal.slice(0, 4));
+
+            if (rentPropsLocal.length > 0) {
+              setRentalHomes(rentPropsLocal.slice(0, 4));
+            } else {
+              setRentalHomes(formattedLocal.slice(0, 4));
+            }
+          }
+        } catch (e) {
+          console.error('Error parsing local properties:', e);
+        }
+      }
+    };
+
+    fetchAdminProperties();
+  }, []);
 
   return (
     <div className="home-page">
@@ -143,7 +137,7 @@ export const Home = () => {
       <PropertySection 
         title="Homes For You in Top Markets" 
         subtitle="Based on homes you've viewed and popular searches"
-        properties={SAMPLE_PROPERTIES} 
+        properties={homesForYou} 
       />
 
       <MapPreviewModal />
@@ -151,7 +145,7 @@ export const Home = () => {
       <PropertySection 
         title="Trending Rental Homes" 
         subtitle="Explore verified apartment listings with virtual tours"
-        properties={RENTAL_PROPERTIES} 
+        properties={rentalHomes} 
       />
 
       {/* Real Estate Advice & Articles Section */}
@@ -162,24 +156,26 @@ export const Home = () => {
               <h2 className="fw-bold text-dark mb-1">Real Estate Guides & Insights</h2>
               <p className="text-secondary mb-0">Expert tips to help you navigate buying, renting, and selling.</p>
             </div>
-            <a href="/help" className="text-primary fw-semibold text-decoration-none d-flex align-items-center gap-1">
+            <Link to="/help" className="text-primary fw-semibold text-decoration-none d-flex align-items-center gap-1">
               Explore All Guides <ArrowRight size={16} />
-            </a>
+            </Link>
           </div>
 
           <Row xs={1} md={3} className="g-4">
             {ARTICLES.map((art) => (
               <Col key={art.id}>
-                <Card className="h-100 border-1 shadow-sm rounded-4 overflow-hidden">
-                  <Card.Img variant="top" src={art.img} style={{ height: '180px', objectFit: 'cover' }} />
-                  <Card.Body className="d-flex flex-column justify-content-between p-4">
-                    <div>
-                      <div className="text-primary small fw-bold mb-2 text-uppercase">{art.category}</div>
-                      <Card.Title className="fw-bold text-dark fs-5 mb-2">{art.title}</Card.Title>
-                    </div>
-                    <div className="text-muted small mt-3">{art.readTime}</div>
-                  </Card.Body>
-                </Card>
+                <Link to="/help" className="text-decoration-none">
+                  <Card className="h-100 border-1 shadow-sm rounded-4 overflow-hidden article-card-hover">
+                    <Card.Img variant="top" src={art.img} style={{ height: '180px', objectFit: 'cover' }} />
+                    <Card.Body className="d-flex flex-column justify-content-between p-4">
+                      <div>
+                        <div className="text-primary small fw-bold mb-2 text-uppercase">{art.category}</div>
+                        <Card.Title className="fw-bold text-dark fs-5 mb-2">{art.title}</Card.Title>
+                      </div>
+                      <div className="text-muted small mt-3">{art.readTime}</div>
+                    </Card.Body>
+                  </Card>
+                </Link>
               </Col>
             ))}
           </Row>

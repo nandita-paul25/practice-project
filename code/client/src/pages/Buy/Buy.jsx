@@ -1,69 +1,96 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Row, Col, Form, InputGroup, Button as BsButton } from 'react-bootstrap';
 import { Navbar } from '../../components/navbar/Navbar';
 import { PropertyCard } from '../../components/property/PropertyCard';
 import { AuthModal } from '../../components/auth/AuthModal';
 import { Search, SlidersHorizontal, MapPin } from 'lucide-react';
+import { API_ENDPOINTS } from '../../config/apiConfig';
 import './Buy.css';
-
-const BUY_PROPERTIES = [
-  {
-    id: 1001,
-    price: 785000,
-    beds: 4,
-    baths: 3,
-    sqft: 2650,
-    address: '742 Evergreen Terrace, Seattle, WA 98101',
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80',
-    status: 'FOR SALE',
-    broker: 'REALTY ONE GROUP',
-    mapTop: '35%',
-    mapLeft: '40%'
-  },
-  {
-    id: 1002,
-    price: 1350000,
-    beds: 5,
-    baths: 4.5,
-    sqft: 4100,
-    address: '1042 Ocean Drive, Malibu, CA 90265',
-    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80',
-    status: 'NEW',
-    broker: 'COMPASS REAL ESTATE',
-    mapTop: '55%',
-    mapLeft: '65%'
-  },
-  {
-    id: 1003,
-    price: 495000,
-    beds: 3,
-    baths: 2,
-    sqft: 1820,
-    address: '389 Pine Street, Austin, TX 78701',
-    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80',
-    status: 'PRICE CUT',
-    broker: 'KELLER WILLIAMS',
-    mapTop: '25%',
-    mapLeft: '75%'
-  },
-  {
-    id: 1004,
-    price: 920000,
-    beds: 4,
-    baths: 3.5,
-    sqft: 3200,
-    address: '210 Beacon Hill Ave, Boston, MA 02108',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80',
-    status: 'FOR SALE',
-    broker: 'COLDWELL BANKER',
-    mapTop: '65%',
-    mapLeft: '30%'
-  }
-];
 
 export const Buy = () => {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [activePinId, setActivePinId] = useState(null);
+  const [properties, setProperties] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchBuyProperties = async () => {
+      setLoading(true);
+      try {
+        const response = await fetch(API_ENDPOINTS.PROPERTIES.BASE);
+        if (response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data) && data.length > 0) {
+            // Filter for sale properties
+            const forSale = data.filter(item => item.listingStatus !== 'For Rent');
+            const targetData = forSale.length > 0 ? forSale : data;
+
+            const mapPositions = [
+              { top: '35%', left: '40%' },
+              { top: '55%', left: '65%' },
+              { top: '25%', left: '75%' },
+              { top: '65%', left: '30%' },
+              { top: '45%', left: '50%' },
+              { top: '75%', left: '60%' },
+              { top: '30%', left: '20%' },
+              { top: '20%', left: '45%' },
+              { top: '60%', left: '80%' },
+              { top: '50%', left: '35%' },
+            ];
+
+            const formatted = targetData.map((item, idx) => ({
+              id: item._id,
+              price: item.price,
+              beds: item.bedrooms || 3,
+              baths: item.bathrooms || 2,
+              sqft: item.sqft || 2000,
+              address: `${item.address}, ${item.city}, ${item.state} ${item.zipCode}`,
+              image: item.images && item.images.length > 0 ? item.images[0] : 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80',
+              status: (item.listingStatus || 'FOR SALE').toUpperCase(),
+              broker: item.agent?.name ? item.agent.name.toUpperCase() : 'ZILLOW PREMIER NETWORK',
+              mapTop: mapPositions[idx % mapPositions.length].top,
+              mapLeft: mapPositions[idx % mapPositions.length].left
+            }));
+
+            setProperties(formatted);
+            setLoading(false);
+            return;
+          }
+        }
+      } catch (err) {
+        console.error('Failed to fetch buy properties from API:', err);
+      }
+
+      // LocalStorage Fallback
+      const stored = localStorage.getItem('zillow_properties_list');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            const formattedLocal = parsed.map((item, idx) => ({
+              id: item.id || item.rawId,
+              price: item.numericPrice || 750000,
+              beds: Number(item.beds) || 3,
+              baths: Number(item.baths) || 2,
+              sqft: Number(item.sqft?.toString().replace(/,/g, '')) || 2000,
+              address: item.location || item.title,
+              image: item.image,
+              status: (item.status || 'FOR SALE').toUpperCase(),
+              broker: (item.agent || 'ZILLOW PREMIER NETWORK').toUpperCase(),
+              mapTop: `${30 + (idx * 12) % 50}%`,
+              mapLeft: `${25 + (idx * 18) % 60}%`
+            }));
+            setProperties(formattedLocal);
+          }
+        } catch (e) {
+          console.error('Error parsing local properties:', e);
+        }
+      }
+      setLoading(false);
+    };
+
+    fetchBuyProperties();
+  }, []);
 
   return (
     <div className="buy-page">
@@ -118,19 +145,19 @@ export const Buy = () => {
           <img 
             src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1200&q=80" 
             alt="Interactive Map View" 
-            className="map-side-img"
+            className="map-img"
           />
 
           {/* Map Price Pins */}
-          {BUY_PROPERTIES.map((prop) => (
+          {properties.map((prop) => (
             <div 
               key={prop.id}
-              className={`interactive-price-pin ${activePinId === prop.id ? 'active' : ''}`}
+              className={`price-pin ${activePinId === prop.id ? 'active' : ''}`}
               style={{ top: prop.mapTop, left: prop.mapLeft }}
               onClick={() => setActivePinId(prop.id)}
             >
               <MapPin size={12} className="me-1" />
-              ${(prop.price / 1000).toFixed(0)}K
+              ${(prop.price / 1000).toFixed(0)}k
             </div>
           ))}
         </div>
@@ -138,12 +165,12 @@ export const Buy = () => {
         {/* CARDS PANEL (RIGHT SIDE) */}
         <div className="cards-side">
           <div className="d-flex justify-content-between align-items-center mb-3">
-            <h4 className="fw-bold text-dark mb-0">Homes For Sale</h4>
-            <span className="text-muted small">Showing {BUY_PROPERTIES.length} listings</span>
+            <h4 className="fw-bold text-dark mb-0">Real Estate & Homes For Sale</h4>
+            <span className="text-muted small">Showing {properties.length} homes</span>
           </div>
 
           <Row xs={1} sm={2} className="g-3">
-            {BUY_PROPERTIES.map((property) => (
+            {properties.map((property) => (
               <Col key={property.id}>
                 <div 
                   onMouseEnter={() => setActivePinId(property.id)}

@@ -1,0 +1,58 @@
+.zillow-btn {
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* Primary Button */
+.zillow-btn-primary {
+  background-color: #006aff !important;
+  border: 1.5px solid #006aff !important;
+  color: #ffffff !important;
+}
+
+.zillow-btn-primary:hover,
+.zillow-btn-primary:focus {
+  background-color: #0052cc !important;
+  border-color: #0052cc !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 106, 255, 0.35);
+  transform: translateY(-1.5px);
+}
+
+/* Outline Button (Sign In, Buy/Sell/Rent Cards) */
+.zillow-btn-outline {
+  background-color: #ffffff !important;
+  border: 1.5px solid #006aff !important;
+  color: #006aff !important;
+}
+
+.zillow-btn-outline:hover,
+.zillow-btn-outline:focus,
+.zillow-btn-outline:active {
+  background-color: #006aff !important;
+  border-color: #006aff !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 106, 255, 0.25);
+  transform: translateY(-1.5px);
+}
+
+/* Secondary Button */
+.zillow-btn-secondary {
+  background-color: #f1f5f9 !important;
+  border: 1.5px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+
+.zillow-btn-secondary:hover,
+.zillow-btn-secondary:focus {
+  background-color: #006aff !important;
+  border-color: #006aff !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(0, 106, 255, 0.2);
+  transform: translateY(-1.5px);
+}

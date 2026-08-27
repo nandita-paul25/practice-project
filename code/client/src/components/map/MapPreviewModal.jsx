@@ -1,10 +1,13 @@
 import React from 'react';
 import { Container, Card, Row, Col, Badge } from 'react-bootstrap';
+import { useNavigate } from 'react-router-dom';
 import { MapPin, Navigation } from 'lucide-react';
 import { Button } from '../ui/Button';
 import './MapPreviewModal.css';
 
 export const MapPreviewModal = () => {
+  const navigate = useNavigate();
+
   return (
     <section className="py-4">
       <Container>
@@ -18,14 +21,22 @@ export const MapPreviewModal = () => {
               <p className="fs-6 opacity-75 mb-4 leading-relaxed">
                 Explore homes by neighborhood boundaries, school districts, commute times, and price drops in real-time.
               </p>
-              <Button variant="secondary" size="lg">
+              <Button 
+                variant="secondary" 
+                size="lg"
+                onClick={() => navigate('/buy')}
+              >
                 <Navigation size={18} className="me-2" />
                 Open Map View
               </Button>
             </Col>
 
             <Col lg={5}>
-              <div className="map-banner-preview position-relative rounded-3 overflow-hidden shadow border border-2 border-white border-opacity-25" style={{ height: '240px' }}>
+              <div 
+                className="map-banner-preview position-relative rounded-3 overflow-hidden shadow border border-2 border-white border-opacity-25" 
+                style={{ height: '240px', cursor: 'pointer' }}
+                onClick={() => navigate('/buy')}
+              >
                 <img 
                   src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=800&q=80" 
                   alt="Interactive Map Preview" 

@@ -23,6 +23,7 @@ function AdminLayout({ activeTab, setActiveTab, children, onOpenAddProperty, glo
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [showNotifications, setShowNotifications] = useState(false);
   const [userCountBadge, setUserCountBadge] = useState(null);
+  const [propertyCountBadge, setPropertyCountBadge] = useState(10);
 
   // Retrieve logged-in user from localStorage
   const storedUser = localStorage.getItem('zillow_user');
@@ -42,13 +43,24 @@ function AdminLayout({ activeTab, setActiveTab, children, onOpenAddProperty, glo
       }
     };
     fetchUserBadge();
-  }, []);
+
+    // Calculate dynamic properties badge from storage
+    const savedProps = localStorage.getItem('zillow_properties_list');
+    if (savedProps) {
+      try {
+        const parsedProps = JSON.parse(savedProps);
+        setPropertyCountBadge(parsedProps.length);
+      } catch (err) {
+        console.error('Failed to parse properties badge:', err);
+      }
+    }
+  }, [activeTab]);
 
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'properties', label: 'Listings Management', icon: Building2, badge: '128' },
+    { id: 'properties', label: 'Listings Management', icon: Building2, badge: String(propertyCountBadge) },
     { id: 'users', label: 'Users & Agents', icon: Users, badge: userCountBadge !== null ? String(userCountBadge) : '...' },
-    { id: 'inquiries', label: 'Leads & Inquiries', icon: MessageSquare, badge: '18' },
+    { id: 'inquiries', label: 'Leads & Inquiries', icon: MessageSquare, badge: '4' },
     { id: 'profile', label: 'My Profile', icon: UserCheck },
     { id: 'settings', label: 'System Settings', icon: Settings },
   ];
@@ -150,26 +162,6 @@ function AdminLayout({ activeTab, setActiveTab, children, onOpenAddProperty, glo
             <button className="sidebar-toggle-btn" onClick={toggleSidebar}>
               <Menu size={20} />
             </button>
-            <div className="header-search">
-              <Search size={18} className="search-icon" />
-              <input
-                type="text"
-                placeholder="Search listings, users, MLS IDs, address..."
-                className="header-search-input"
-                value={globalSearch}
-                onChange={(e) => setGlobalSearch && setGlobalSearch(e.target.value)}
-              />
-              {globalSearch && (
-                <button
-                  type="button"
-                  className="header-clear-search"
-                  onClick={() => setGlobalSearch && setGlobalSearch('')}
-                  title="Clear search"
-                >
-                  <X size={16} />
-                </button>
-              )}
-            </div>
           </div>
 
           <div className="header-right">

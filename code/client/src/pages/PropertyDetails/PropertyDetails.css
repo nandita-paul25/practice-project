@@ -1,0 +1,223 @@
+.property-details-page {
+  min-height: 100vh;
+  background-color: #f8fafc;
+}
+
+/* Gallery Grid */
+.gallery-container {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  max-height: 480px;
+  overflow: hidden;
+}
+
+.gallery-item-wrapper {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.main-gallery-img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.sub-gallery-column {
+  display: grid;
+  grid-template-rows: repeat(2, 1fr);
+  gap: 12px;
+  height: 480px;
+}
+
+.sub-gallery-img {
+  width: 100%;
+  height: 234px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item-wrapper:hover .main-gallery-img,
+.gallery-item-wrapper:hover .sub-gallery-img {
+  transform: scale(1.04);
+}
+
+.gallery-overlay-badge {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+
+.gallery-overlay-badge:hover {
+  background: #006aff;
+  border-color: #006aff;
+}
+
+/* Specs Box */
+.specs-highlight-box {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.spec-item-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(0, 106, 255, 0.08);
+  color: #006aff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.spec-item-wrapper:hover .spec-item-icon {
+  background: #006aff;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Sticky Agent Widget */
+.sticky-agent-widget {
+  position: sticky;
+  top: 95px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+}
+
+.tour-type-btn {
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 14px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.tour-type-btn.active {
+  border-color: #006aff;
+  background: rgba(0, 106, 255, 0.08);
+  color: #006aff;
+}
+
+/* Lightbox Modal Customization */
+.lightbox-modal .modal-content {
+  background-color: #0b0f19;
+  border: none;
+  border-radius: 20px;
+}
+
+.lightbox-main-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 500px;
+  max-height: 70vh;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.lightbox-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+.lightbox-nav-btn:hover {
+  background: #006aff;
+  color: #ffffff;
+  border-color: #006aff;
+}
+
+.lightbox-nav-btn.prev {
+  left: 16px;
+}
+
+.lightbox-nav-btn.next {
+  right: 16px;
+}
+
+.lightbox-thumbnails {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  padding-top: 16px;
+  overflow-x: auto;
+}
+
+.lightbox-thumb-img {
+  width: 70px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 8px;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+}
+
+.lightbox-thumb-img.active,
+.lightbox-thumb-img:hover {
+  opacity: 1;
+  border-color: #006aff;
+}
+
+@media (max-width: 992px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    max-height: 320px;
+  }
+  .sub-gallery-column {
+    display: none;
+  }
+  .main-gallery-img {
+    height: 320px;
+  }
+}

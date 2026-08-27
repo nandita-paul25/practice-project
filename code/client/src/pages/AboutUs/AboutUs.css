@@ -1,44 +1,106 @@
 .about-hero {
-  background: linear-gradient(135deg, #092c4c 0%, #006aff 100%);
+  background: linear-gradient(135deg, #092c4c 0%, #004ecc 50%, #006aff 100%);
   color: #ffffff;
-  padding: 80px 24px;
-  text-align: center;
+  padding: 90px 24px;
+  position: relative;
 }
 
-.about-hero-title {
-  font-size: 48px;
-  font-weight: 800;
-  margin-bottom: 16px;
-  letter-spacing: -1px;
+.hero-bg-glow {
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 106, 255, 0.4) 0%, rgba(9, 44, 76, 0) 70%);
+  pointer-events: none;
 }
 
-.about-hero-subtitle {
-  font-size: 20px;
+.hero-badge {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.hero-highlight {
+  background: linear-gradient(120deg, #60a5fa, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.max-w-750 {
+  max-width: 750px;
+}
+
+.max-w-700 {
   max-width: 700px;
-  margin: 0 auto;
-  opacity: 0.9;
-  line-height: 1.6;
 }
 
+.fs-14 {
+  font-size: 0.875rem;
+}
+
+.fs-13 {
+  font-size: 0.8125rem;
+}
+
+.fs-11 {
+  font-size: 0.6875rem;
+}
+
+.micro-text {
+  font-size: 0.72rem;
+}
+
+/* Stat Box Styling */
 .about-stat-box {
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid #e1e1e5;
-  padding: 32px 24px;
-  text-align: center;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-  height: 100%;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
 }
 
-.about-stat-number {
-  font-size: 42px;
-  font-weight: 800;
-  color: #006aff;
-  margin-bottom: 8px;
+.about-stat-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08) !important;
 }
 
-.about-stat-label {
-  font-size: 15px;
-  font-weight: 600;
-  color: #2a2a33;
+.stat-number {
+  font-size: 2.2rem;
+  line-height: 1.1;
+}
+
+/* Mission Split Section */
+.mission-image-wrapper img {
+  transition: transform 0.4s ease;
+}
+
+.mission-image-wrapper:hover img {
+  transform: scale(1.03);
+}
+
+.mission-floating-badge {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.95);
+  max-width: 280px;
+}
+
+/* Core Values & Leadership Hover Effects */
+.value-card,
+.leader-card {
+  transition: all 0.3s ease;
+}
+
+.value-card:hover,
+.leader-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08) !important;
+  border-color: #006aff !important;
+}
+
+.leader-card img {
+  transition: transform 0.3s ease;
+}
+
+.leader-card:hover img {
+  transform: scale(1.05);
 }

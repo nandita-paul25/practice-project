@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Building2,
   Search,
@@ -14,11 +14,16 @@ import {
   DollarSign,
   ChevronLeft,
   ChevronRight,
-  Sparkles
+  Sparkles,
+  Tag,
+  Home,
+  CheckCircle2,
+  Clock
 } from 'lucide-react';
+import { API_ENDPOINTS } from '../../config/apiConfig';
 import './AdminProperties.css';
 
-const initialProperties = [
+const DEFAULT_PROPERTIES = [
   {
     id: 'MLS-98432',
     title: 'Modern Waterfront Villa',
@@ -109,13 +114,146 @@ const initialProperties = [
     dateAdded: '2026-08-22',
     image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=400&q=80',
   },
+  {
+    id: 'MLS-44820',
+    title: 'Beverly Hills Architectural Estate',
+    location: '90210 Sunset Blvd, Beverly Hills, CA 90210',
+    price: '$9,750,000',
+    numericPrice: 9750000,
+    type: 'For Sale',
+    category: 'Single Family',
+    beds: 6,
+    baths: 8,
+    sqft: '7,200',
+    status: 'Active',
+    featured: true,
+    views: 4120,
+    agent: 'Harvey Specter',
+    dateAdded: '2026-08-18',
+    image: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=400&q=80',
+  },
+  {
+    id: 'MLS-33104',
+    title: 'Victorian Historic Townhouse',
+    location: '1840 Fillmore St, San Francisco, CA 94115',
+    price: '$2,950,000',
+    numericPrice: 2950000,
+    type: 'For Sale',
+    category: 'Townhouse',
+    beds: 4,
+    baths: 3.5,
+    sqft: '3,400',
+    status: 'Active',
+    featured: false,
+    views: 1890,
+    agent: 'Rachel Green',
+    dateAdded: '2026-08-05',
+    image: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=400&q=80',
+  },
+  {
+    id: 'MLS-22910',
+    title: 'Luxury Skyline High-Rise',
+    location: '401 N Michigan Ave, Chicago, IL 60611',
+    price: '$4,500 / mo',
+    numericPrice: 4500,
+    type: 'For Rent',
+    category: 'Apartment',
+    beds: 2,
+    baths: 2,
+    sqft: '1,450',
+    status: 'Active',
+    featured: false,
+    views: 960,
+    agent: 'Michael Scott',
+    dateAdded: '2026-08-12',
+    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=400&q=80',
+  },
+  {
+    id: 'MLS-11840',
+    title: 'Ranch Style Modern Oasis',
+    location: '1200 Ranch Rd, Dallas, TX 75201',
+    price: '$1,120,000',
+    numericPrice: 1120000,
+    type: 'For Sale',
+    category: 'Single Family',
+    beds: 4,
+    baths: 4,
+    sqft: '3,600',
+    status: 'Pending',
+    featured: false,
+    views: 1430,
+    agent: 'Sarah Connor',
+    dateAdded: '2026-08-19',
+    image: 'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=400&q=80',
+  },
+  {
+    id: 'MLS-10492',
+    title: 'Tribeca Designer Loft',
+    location: '75 Hudson St, New York, NY 10013',
+    price: '$8,900 / mo',
+    numericPrice: 8900,
+    type: 'For Rent',
+    category: 'Condo',
+    beds: 3,
+    baths: 3.5,
+    sqft: '2,900',
+    status: 'Active',
+    featured: true,
+    views: 3100,
+    agent: 'Harvey Specter',
+    dateAdded: '2026-08-08',
+    image: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=400&q=80',
+  }
 ];
 
 function AdminProperties({ isModalOpen, setIsModalOpen }) {
-  const [properties, setProperties] = useState(initialProperties);
+  const [properties, setProperties] = useState(DEFAULT_PROPERTIES);
+  const [loading, setLoading] = useState(true);
   const [filterType, setFilterType] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProperty, setSelectedProperty] = useState(null);
+  const [previewProperty, setPreviewProperty] = useState(null);
+
+  const fetchProperties = async () => {
+    setLoading(true);
+    try {
+      const response = await fetch(API_ENDPOINTS.PROPERTIES.BASE);
+      if (response.ok) {
+        const data = await response.json();
+        if (Array.isArray(data) && data.length > 0) {
+          const formatted = data.map((item, idx) => ({
+            id: `MLS-${item._id.slice(-5).toUpperCase()}`,
+            rawId: item._id,
+            title: item.title,
+            location: `${item.address}, ${item.city}, ${item.state} ${item.zipCode}`,
+            price: item.listingStatus === 'For Rent' ? `$${Number(item.price).toLocaleString()} / mo` : `$${Number(item.price).toLocaleString()}`,
+            numericPrice: item.price,
+            type: item.listingStatus || 'For Sale',
+            category: item.type || 'Single Family',
+            beds: item.bedrooms || 3,
+            baths: item.bathrooms || 2,
+            sqft: item.sqft ? item.sqft.toLocaleString() : '2,000',
+            status: item.listingStatus === 'Pending' ? 'Pending' : 'Active',
+            featured: idx % 3 === 0,
+            views: 1000 + idx * 350,
+            agent: item.agent?.name || 'Elaine Spears',
+            dateAdded: item.createdAt ? item.createdAt.split('T')[0] : '2026-08-20',
+            image: item.images && item.images.length > 0 ? item.images[0] : 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=400&q=80',
+          }));
+          setProperties(formatted);
+          localStorage.setItem('zillow_properties_list', JSON.stringify(formatted));
+        }
+      }
+    } catch (err) {
+      console.error('Error fetching properties from MongoDB backend:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchProperties();
+  }, []);
 
   // Form State
   const [formData, setFormData] = useState({
@@ -132,6 +270,14 @@ function AdminProperties({ isModalOpen, setIsModalOpen }) {
     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=80'
   });
 
+  // Derived Dynamic Category Counts
+  const countAll = properties.length;
+  const countForSale = properties.filter((p) => p.type === 'For Sale').length;
+  const countForRent = properties.filter((p) => p.type === 'For Rent').length;
+  const countPending = properties.filter((p) => p.status === 'Pending').length;
+  const countDraft = properties.filter((p) => p.status === 'Draft').length;
+  const countFeatured = properties.filter((p) => p.featured).length;
+
   // Filter Logic
   const filteredProperties = properties.filter((prop) => {
     const matchesFilter =
@@ -142,11 +288,14 @@ function AdminProperties({ isModalOpen, setIsModalOpen }) {
       (filterType === 'Draft' && prop.status === 'Draft') ||
       (filterType === 'Featured' && prop.featured);
 
+    const term = searchQuery.toLowerCase().trim();
     const matchesSearch =
-      prop.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      prop.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      prop.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      prop.agent.toLowerCase().includes(searchQuery.toLowerCase());
+      !term ||
+      prop.title.toLowerCase().includes(term) ||
+      prop.location.toLowerCase().includes(term) ||
+      prop.id.toLowerCase().includes(term) ||
+      prop.agent.toLowerCase().includes(term) ||
+      prop.category.toLowerCase().includes(term);
 
     return matchesFilter && matchesSearch;
   });
@@ -227,7 +376,7 @@ function AdminProperties({ isModalOpen, setIsModalOpen }) {
 
   return (
     <div className="admin-properties-page">
-      {/* Action & Filter Header */}
+      {/* Action & Header */}
       <div className="properties-header-bar">
         <div>
           <h2 className="page-title">Property Listings Management</h2>
@@ -239,17 +388,78 @@ function AdminProperties({ isModalOpen, setIsModalOpen }) {
         </button>
       </div>
 
-      {/* Filter Bar */}
+      {/* Dynamic Summary KPI Cards */}
+      <div className="kpi-grid">
+        <div className="kpi-card">
+          <div className="kpi-header">
+            <span className="kpi-title">Total Portfolio Listings</span>
+            <div className="kpi-icon icon-blue">
+              <Building2 size={20} />
+            </div>
+          </div>
+          <div className="kpi-value">{countAll}</div>
+          <div className="kpi-footer text-muted">
+            <span>Active MLS Portfolio</span>
+          </div>
+        </div>
+
+        <div className="kpi-card">
+          <div className="kpi-header">
+            <span className="kpi-title">Homes For Sale</span>
+            <div className="kpi-icon icon-indigo">
+              <Home size={20} />
+            </div>
+          </div>
+          <div className="kpi-value">{countForSale}</div>
+          <div className="kpi-footer text-success">
+            <span>Sale Inventory</span>
+          </div>
+        </div>
+
+        <div className="kpi-card">
+          <div className="kpi-header">
+            <span className="kpi-title">Rental Properties</span>
+            <div className="kpi-icon icon-green">
+              <Tag size={20} />
+            </div>
+          </div>
+          <div className="kpi-value">{countForRent}</div>
+          <div className="kpi-footer text-muted">
+            <span>Lease Inventory</span>
+          </div>
+        </div>
+
+        <div className="kpi-card">
+          <div className="kpi-header">
+            <span className="kpi-title">Featured Listings</span>
+            <div className="kpi-icon icon-amber">
+              <Sparkles size={20} />
+            </div>
+          </div>
+          <div className="kpi-value">{countFeatured}</div>
+          <div className="kpi-footer text-success">
+            <span>Premier Promoted</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Filter & Search Bar */}
       <div className="table-controls-card">
         <div className="filter-pills">
-          {['All', 'For Sale', 'For Rent', 'Pending', 'Draft', 'Featured'].map((type) => (
+          {[
+            { type: 'All', count: countAll },
+            { type: 'For Sale', count: countForSale },
+            { type: 'For Rent', count: countForRent },
+            { type: 'Pending', count: countPending },
+            { type: 'Draft', count: countDraft },
+            { type: 'Featured', count: countFeatured },
+          ].map(({ type, count }) => (
             <button
               key={type}
               className={`filter-pill-btn ${filterType === type ? 'active' : ''}`}
               onClick={() => setFilterType(type)}
             >
-              {type}
-              {type === 'All' && <span className="pill-count">{properties.length}</span>}
+              {type} <span className="pill-count">{count}</span>
             </button>
           ))}
         </div>
@@ -335,6 +545,9 @@ function AdminProperties({ isModalOpen, setIsModalOpen }) {
                     </td>
                     <td>
                       <div className="action-buttons-group">
+                        <button className="action-btn view" onClick={() => setPreviewProperty(prop)} title="Preview Property Details">
+                          <Eye size={15} />
+                        </button>
                         <button className="action-btn edit" onClick={() => handleEditModal(prop)} title="Edit Property">
                           <Edit size={15} />
                         </button>
@@ -348,7 +561,12 @@ function AdminProperties({ isModalOpen, setIsModalOpen }) {
               ) : (
                 <tr>
                   <td colSpan="9" className="text-center py-5 text-muted">
-                    No properties match your filter criteria.
+                    <p className="mb-1 fw-semibold">No properties match your filter criteria.</p>
+                    {searchQuery && (
+                      <button className="btn btn-sm btn-outline-primary rounded-pill px-3 mt-1" onClick={() => setSearchQuery('')}>
+                        Clear Search Filter
+                      </button>
+                    )}
                   </td>
                 </tr>
               )}
@@ -510,6 +728,112 @@ function AdminProperties({ isModalOpen, setIsModalOpen }) {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {/* Property Preview Modal */}
+      {previewProperty && (
+        <div className="modal-backdrop-custom">
+          <div className="modal-content-custom">
+            <div className="modal-header-custom">
+              <div className="d-flex align-items-center gap-2">
+                <Building2 size={20} className="text-primary" />
+                <h3 className="mb-0">Property Preview & Details</h3>
+              </div>
+              <button className="modal-close-btn" onClick={() => setPreviewProperty(null)}>
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="modal-body-custom">
+              {/* Banner Image */}
+              <div className="preview-modal-banner mb-3">
+                <img src={previewProperty.image} alt={previewProperty.title} />
+                <span className="preview-type-badge">{previewProperty.type}</span>
+              </div>
+
+              {/* Title & Price */}
+              <div className="d-flex justify-content-between align-items-start mb-2">
+                <div>
+                  <h4 className="fw-bold text-dark mb-1">{previewProperty.title}</h4>
+                  <p className="text-muted small mb-0 d-flex align-items-center gap-1">
+                    <MapPin size={14} className="text-primary" /> {previewProperty.location}
+                  </p>
+                </div>
+                <div className="text-end">
+                  <div className="fs-4 fw-extrabold text-primary">{previewProperty.price}</div>
+                  <span className="prop-mls-id">{previewProperty.id}</span>
+                </div>
+              </div>
+
+              {/* Specs Grid */}
+              <div className="preview-specs-grid my-3">
+                <div className="spec-box">
+                  <span className="spec-value">{previewProperty.beds}</span>
+                  <span className="spec-label">Bedrooms</span>
+                </div>
+                <div className="spec-box">
+                  <span className="spec-value">{previewProperty.baths}</span>
+                  <span className="spec-label">Bathrooms</span>
+                </div>
+                <div className="spec-box">
+                  <span className="spec-value">{previewProperty.sqft}</span>
+                  <span className="spec-label">Square Feet</span>
+                </div>
+                <div className="spec-box">
+                  <span className="spec-value">{previewProperty.category}</span>
+                  <span className="spec-label">Property Type</span>
+                </div>
+              </div>
+
+              {/* Status & Agent Info */}
+              <div className="row g-3 p-3 bg-light rounded-3 border">
+                <div className="col-6">
+                  <span className="text-muted small d-block mb-1">Listing Status</span>
+                  <span className={`status-badge status-${previewProperty.status.toLowerCase()}`}>
+                    {previewProperty.status}
+                  </span>
+                  {previewProperty.featured && (
+                    <span className="badge bg-warning text-dark ms-2">⭐ Featured</span>
+                  )}
+                </div>
+                <div className="col-6">
+                  <span className="text-muted small d-block mb-1">Assigned Agent</span>
+                  <span className="fw-bold text-dark fs-14">{previewProperty.agent}</span>
+                </div>
+                <div className="col-6">
+                  <span className="text-muted small d-block mb-1">Total Page Views</span>
+                  <span className="fw-semibold text-muted fs-14 d-flex align-items-center gap-1">
+                    <Eye size={14} /> {previewProperty.views} Views
+                  </span>
+                </div>
+                <div className="col-6">
+                  <span className="text-muted small d-block mb-1">Date Added</span>
+                  <span className="fw-semibold text-muted fs-14">{previewProperty.dateAdded}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="modal-footer-custom">
+              <button
+                type="button"
+                className="btn-cancel"
+                onClick={() => setPreviewProperty(null)}
+              >
+                Close Preview
+              </button>
+              <button
+                type="button"
+                className="btn-save"
+                onClick={() => {
+                  const p = previewProperty;
+                  setPreviewProperty(null);
+                  handleEditModal(p);
+                }}
+              >
+                Edit Listing
+              </button>
+            </div>
           </div>
         </div>
       )}

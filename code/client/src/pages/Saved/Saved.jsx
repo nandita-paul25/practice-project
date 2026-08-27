@@ -1,51 +1,38 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Nav, Badge } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 import { Navbar } from '../../components/navbar/Navbar';
 import { PropertyCard } from '../../components/property/PropertyCard';
 import { Footer } from '../../components/footer/Footer';
 import { AuthModal } from '../../components/auth/AuthModal';
-import { Heart, Search } from 'lucide-react';
+import { Button } from '../../components/ui/Button';
+import { Heart, Search, Home, ArrowRight } from 'lucide-react';
+import { getSavedHomes, subscribeWishlist } from '../../utils/wishlistService';
 import './Saved.css';
-
-const SAVED_HOMES = [
-  {
-    id: 901,
-    price: 685000,
-    beds: 4,
-    baths: 3,
-    sqft: 2450,
-    address: '742 Evergreen Terrace, Springfield, OR 97477',
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=600&q=80',
-    status: 'SAVED',
-    broker: 'REALTY ONE GROUP'
-  },
-  {
-    id: 902,
-    price: 1250000,
-    beds: 5,
-    baths: 4.5,
-    sqft: 3800,
-    address: '1042 Ocean Drive, Malibu, CA 90265',
-    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80',
-    status: 'SAVED',
-    broker: 'COMPASS REAL ESTATE'
-  }
-];
 
 export const Saved = () => {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('homes');
+  const [savedHomes, setSavedHomes] = useState(() => getSavedHomes());
+
+  useEffect(() => {
+    setSavedHomes(getSavedHomes());
+    const unsubscribe = subscribeWishlist((updatedList) => {
+      setSavedHomes(updatedList);
+    });
+    return () => unsubscribe();
+  }, []);
 
   return (
-    <div className="saved-page">
+    <div className="saved-page bg-light">
       <Navbar onOpenAuth={() => setIsAuthOpen(true)} />
 
       <section className="saved-hero">
         <Container>
           <Heart size={44} fill="#ffffff" className="mb-3" />
-          <h1 className="display-4 fw-bold mb-2">Your Saved Homes & Searches</h1>
+          <h1 className="display-4 fw-bold mb-2">Your Saved Homes & Wishlist</h1>
           <p className="fs-5 opacity-90 max-w-700 mx-auto">
-            Keep track of your favorite properties and get instant alerts when prices drop.
+            Keep track of your favorite properties and get instant updates when prices drop.
           </p>
         </Container>
       </section>
@@ -59,7 +46,7 @@ export const Saved = () => {
                 onClick={() => setActiveTab('homes')}
                 className="fw-bold px-4 py-2"
               >
-                Saved Homes ({SAVED_HOMES.length})
+                Saved Homes ({savedHomes.length})
               </Nav.Link>
             </Nav.Item>
             <Nav.Item>
@@ -74,15 +61,32 @@ export const Saved = () => {
           </Nav>
 
           {activeTab === 'homes' ? (
-            <Row xs={1} sm={2} md={3} lg={4} className="g-4">
-              {SAVED_HOMES.map((home) => (
-                <Col key={home.id}>
-                  <PropertyCard property={home} />
-                </Col>
-              ))}
-            </Row>
+            savedHomes.length > 0 ? (
+              <Row xs={1} sm={2} md={3} lg={4} className="g-4">
+                {savedHomes.map((home) => (
+                  <Col key={home.id || home._id}>
+                    <PropertyCard property={home} />
+                  </Col>
+                ))}
+              </Row>
+            ) : (
+              <div className="text-center py-5 bg-white rounded-4 border p-5 shadow-sm my-3">
+                <div className="bg-primary bg-opacity-10 text-primary p-4 rounded-circle d-inline-flex mb-3">
+                  <Heart size={48} />
+                </div>
+                <h3 className="fw-bold text-dark mb-2">No Saved Homes Yet</h3>
+                <p className="text-secondary max-w-500 mx-auto mb-4">
+                  As you search for properties, click the heart icon on any home listing to save it to your wishlist here.
+                </p>
+                <Link to="/buy">
+                  <Button variant="primary" size="lg">
+                    Explore Homes For Sale <ArrowRight size={18} className="ms-1" />
+                  </Button>
+                </Link>
+              </div>
+            )
           ) : (
-            <div className="p-4 bg-light rounded-4 border">
+            <div className="p-4 bg-white rounded-4 border shadow-sm">
               <div className="d-flex align-items-center justify-content-between">
                 <div>
                   <div className="d-flex align-items-center gap-2 mb-1">
