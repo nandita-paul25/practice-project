@@ -8,6 +8,45 @@ const generateToken = (id) => {
   });
 };
 
+// @desc    Google OAuth Sign-In / Register
+// @route   POST /api/auth/google
+export const googleAuth = async (req, res) => {
+  try {
+    const { email, name, avatar, role } = req.body;
+
+    if (!email) {
+      return res.status(400).json({ message: "Email is required for Google Sign-In" });
+    }
+
+    let user = await User.findOne({ email: email.toLowerCase().trim() });
+
+    if (!user) {
+      // Create new user account for Google sign in
+      user = await User.create({
+        name: name || email.split("@")[0],
+        email: email.toLowerCase().trim(),
+        password: crypto.randomBytes(16).toString("hex"),
+        role: role || "buyer",
+        avatar: avatar || "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&q=80"
+      });
+    }
+
+    return res.status(200).json({
+      _id: user._id,
+      name: user.name,
+      email: user.email,
+      role: user.role,
+      phone: user.phone || "",
+      licenseNumber: user.licenseNumber || "",
+      avatar: user.avatar,
+      token: generateToken(user._id),
+      message: `Signed in with Google successfully as ${user.name}!`
+    });
+  } catch (error) {
+    return res.status(500).json({ message: error.message || "Google Authentication Error" });
+  }
+};
+
 export const registerUser = async (req, res) => {
   try {
     let { name, email, password, role, phone, licenseNumber } = req.body;

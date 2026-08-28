@@ -1,0 +1,209 @@
+[
+  {
+    "_id": "6a8e992dde7e84e7d2131c91",
+    "name": "Nandita",
+    "email": "nandita.paul@elvirainfotech.com",
+    "role": "buyer",
+    "phone": "",
+    "licenseNumber": "",
+    "createdAt": "2026-08-26T07:43:41.603Z",
+    "updatedAt": "2026-08-26T07:43:41.603Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a8e9cb4de7e84e7d2131c92",
+    "name": "Elaine Spears",
+    "email": "luxyjyjika@mailinator.com",
+    "role": "agent",
+    "phone": "+1 (323) 596-9327",
+    "licenseNumber": "487",
+    "createdAt": "2026-08-26T07:58:44.234Z",
+    "updatedAt": "2026-08-26T07:58:44.234Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a8e9d69de7e84e7d2131c93",
+    "name": "Tallulah Brooks",
+    "email": "dokazavyd@mailinator.com",
+    "role": "agent",
+    "phone": "+1 (738) 149-4621",
+    "licenseNumber": "736",
+    "createdAt": "2026-08-26T08:01:45.451Z",
+    "updatedAt": "2026-08-26T08:01:45.451Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a8e9e5922a64d122be4698c",
+    "name": "Agent",
+    "email": "agen@gmail.com",
+    "role": "agent",
+    "phone": "7777777777",
+    "licenseNumber": "DRE# 06743870",
+    "createdAt": "2026-08-26T08:05:45.771Z",
+    "updatedAt": "2026-08-26T08:05:45.771Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a8ec266be2c47e1ba967b57",
+    "name": "System Admin",
+    "email": "admin2@gmail.com",
+    "role": "admin",
+    "createdAt": "2026-08-26T10:39:34.421Z",
+    "updatedAt": "2026-08-26T12:20:38.425Z",
+    "__v": 0,
+    "licenseNumber": "",
+    "phone": ""
+  },
+  {
+    "_id": "6a8ec719c8b3091770a8cbdf",
+    "name": "Emily Hoffman",
+    "email": "liza@mailinator.com",
+    "role": "buyer",
+    "phone": "+1 (366) 862-8296",
+    "licenseNumber": "",
+    "createdAt": "2026-08-26T10:59:37.981Z",
+    "updatedAt": "2026-08-26T10:59:37.981Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a8ecd25dfd8f73f27bb4720",
+    "name": "System Admin",
+    "email": "admin@gmail.com",
+    "role": "admin",
+    "createdAt": "2026-08-26T11:25:25.747Z",
+    "updatedAt": "2026-08-26T12:11:27.772Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a91891313bfa2e883acaf61",
+    "name": "Sarah Connor",
+    "email": "sarah.connor@estatevue.com",
+    "role": "agent",
+    "phone": "(415) 892-4720",
+    "licenseNumber": "DRE# 01984726",
+    "createdAt": "2026-08-28T13:11:47.512Z",
+    "updatedAt": "2026-08-28T13:11:47.512Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a91891313bfa2e883acaf62",
+    "name": "Elaine Spears",
+    "email": "elaine.spears@compass.com",
+    "role": "agent",
+    "phone": "(310) 555-8912",
+    "licenseNumber": "DRE# 02049182",
+    "createdAt": "2026-08-28T13:11:47.691Z",
+    "updatedAt": "2026-08-28T13:11:47.691Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a91891313bfa2e883acaf63",
+    "name": "Michael Scott",
+    "email": "michael.scott@sothebys.com",
+    "role": "agent",
+    "phone": "(212) 555-9014",
+    "licenseNumber": "DRE# 10492837",
+    "createdAt": "2026-08-28T13:11:47.855Z",
+    "updatedAt": "2026-08-28T13:11:47.855Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a91891413bfa2e883acaf64",
+    "name": "Rachel Green",
+    "email": "rachel.green@coldwellbanker.com",
+    "role": "agent",
+    "phone": "(512) 555-3482",
+    "licenseNumber": "DRE# 09482715",
+    "createdAt": "2026-08-28T13:11:48.014Z",
+    "updatedAt": "2026-08-28T13:11:48.014Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a91891413bfa2e883acaf65",
+    "name": "Marcus Vance",
+    "email": "marcus.vance@estatevue.com",
+    "role": "agent",
+    "phone": "(206) 555-7193",
+    "licenseNumber": "DRE# 01847291",
+    "createdAt": "2026-08-28T13:11:48.177Z",
+    "updatedAt": "2026-08-28T13:11:48.177Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a91891413bfa2e883acaf66",
+    "name": "Sophia Loren",
+    "email": "sophia.loren@luxuryportfolio.com",
+    "role": "agent",
+    "phone": "(305) 555-4810",
+    "licenseNumber": "DRE# 03847192",
+    "createdAt": "2026-08-28T13:11:48.337Z",
+    "updatedAt": "2026-08-28T13:11:48.337Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a91891413bfa2e883acaf67",
+    "name": "David Miller",
+    "email": "david.miller@berkshire.com",
+    "role": "agent",
+    "phone": "(312) 555-6721",
+    "licenseNumber": "DRE# 04928174",
+    "createdAt": "2026-08-28T13:11:48.496Z",
+    "updatedAt": "2026-08-28T13:11:48.496Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a91891413bfa2e883acaf68",
+    "name": "Jessica Alba",
+    "email": "jessica.alba@estatevue.com",
+    "role": "agent",
+    "phone": "(619) 555-0193",
+    "licenseNumber": "DRE# 02948172",
+    "createdAt": "2026-08-28T13:11:48.655Z",
+    "updatedAt": "2026-08-28T13:11:48.655Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a91891413bfa2e883acaf69",
+    "name": "Jonathan Sterling",
+    "email": "jonathan.sterling@douglaselliman.com",
+    "role": "agent",
+    "phone": "(617) 555-2049",
+    "licenseNumber": "DRE# 08492018",
+    "createdAt": "2026-08-28T13:11:48.816Z",
+    "updatedAt": "2026-08-28T13:11:48.816Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a91891413bfa2e883acaf6a",
+    "name": "Victoria Beckham",
+    "email": "victoria.beckham@estatevue.com",
+    "role": "agent",
+    "phone": "(310) 555-0982",
+    "licenseNumber": "DRE# 01029384",
+    "createdAt": "2026-08-28T13:11:48.977Z",
+    "updatedAt": "2026-08-28T13:11:48.977Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a91891513bfa2e883acaf6b",
+    "name": "Alexander Wright",
+    "email": "alexander.wright@kw.com",
+    "role": "agent",
+    "phone": "(214) 555-8391",
+    "licenseNumber": "DRE# 07482910",
+    "createdAt": "2026-08-28T13:11:49.137Z",
+    "updatedAt": "2026-08-28T13:11:49.137Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a91891513bfa2e883acaf6c",
+    "name": "Olivia Thorne",
+    "email": "olivia.thorne@estatevue.com",
+    "role": "agent",
+    "phone": "(808) 555-3921",
+    "licenseNumber": "DRE# 09182746",
+    "createdAt": "2026-08-28T13:11:49.297Z",
+    "updatedAt": "2026-08-28T13:11:49.297Z",
+    "__v": 0
+  }
+]

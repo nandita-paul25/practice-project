@@ -14,9 +14,10 @@ import {
   ExternalLink,
   ChevronRight,
   ShieldCheck,
-  UserCheck
+  UserCheck,
+  BookOpen
 } from 'lucide-react';
-import { API_ENDPOINTS } from '../../config/apiConfig';
+import { BrandLogo } from '../../components/common/BrandLogo';
 import './AdminLayout.css';
 
 function AdminLayout({ activeTab, setActiveTab, children, onOpenAddProperty, globalSearch = '', setGlobalSearch }) {
@@ -59,6 +60,7 @@ function AdminLayout({ activeTab, setActiveTab, children, onOpenAddProperty, glo
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { id: 'properties', label: 'Listings Management', icon: Building2, badge: String(propertyCountBadge) },
+    { id: 'blogs', label: 'Blogs & Guides', icon: BookOpen },
     { id: 'users', label: 'Users & Agents', icon: Users, badge: userCountBadge !== null ? String(userCountBadge) : '...' },
     { id: 'inquiries', label: 'Leads & Inquiries', icon: MessageSquare, badge: '4' },
     { id: 'profile', label: 'My Profile', icon: UserCheck },
@@ -80,12 +82,10 @@ function AdminLayout({ activeTab, setActiveTab, children, onOpenAddProperty, glo
       {/* Sidebar */}
       <aside className="admin-sidebar">
         <div className="sidebar-header">
-          <Link to="/" className="sidebar-brand">
-            <span className="brand-icon">Z</span>
-            <span className="brand-text">
-              Zillow<small className="admin-badge">{userRole.toUpperCase()}</small>
-            </span>
-          </Link>
+          <div className="d-flex align-items-center justify-content-between w-100">
+            <BrandLogo variant="dark" size="small" />
+            <small className="admin-badge ms-2">{userRole.toUpperCase()}</small>
+          </div>
           <button className="sidebar-toggle-btn d-lg-none" onClick={toggleSidebar} aria-label="Toggle Navigation">
             <X size={20} />
           </button>

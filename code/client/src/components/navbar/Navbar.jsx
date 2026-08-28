@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Home, Menu, User, Heart, LogOut, Shield, Briefcase, ChevronDown, LayoutDashboard } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { getSavedHomes, subscribeWishlist } from '../../utils/wishlistService';
+import { BrandLogo } from '../common/BrandLogo';
 import './Navbar.css';
 
 export const Navbar = ({ onOpenAuth }) => {
@@ -89,10 +90,7 @@ export const Navbar = ({ onOpenAuth }) => {
 
         {/* CENTER SECTION: Logo strictly in center */}
         <div className="header-center">
-          <Link to="/" className="zillow-brand-logo">
-            <Home size={30} strokeWidth={2.5} />
-            <span>zillow</span>
-          </Link>
+          <BrandLogo size="medium" />
         </div>
 
         {/* Right Section (Secondary Links & User Profile / Sign In) */}

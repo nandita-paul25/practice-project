@@ -6,6 +6,8 @@ import { seedDefaultAdmin } from "./config/seedAdmin.js";
 import { seedSampleProperties } from "./config/seedProperties.js";
 import authRoutes from "./routes/authRoutes.js";
 import propertyRoutes from "./routes/propertyRoutes.js";
+import blogRoutes from "./routes/blogRoutes.js";
+import inquiryRoutes from "./routes/inquiryRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 dotenv.config();
@@ -29,6 +31,8 @@ app.get("/api", (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/properties", propertyRoutes);
+app.use("/api/blogs", blogRoutes);
+app.use("/api/inquiries", inquiryRoutes);
 
 // Error Handling Middleware
 app.use(notFound);

@@ -41,7 +41,7 @@ const propertySchema = new mongoose.Schema(
     },
     type: {
       type: String,
-      enum: ["Single Family", "Townhouse", "Condo", "Multi-Family", "Land"],
+      enum: ["Single Family", "Townhouse", "Condo", "Multi-Family", "Land", "Apartment", "House"],
       default: "Single Family",
     },
     listingStatus: {
@@ -60,6 +60,14 @@ const propertySchema = new mongoose.Schema(
     agent: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
+    },
+    latitude: {
+      type: Number,
+      default: 37.7749,
+    },
+    longitude: {
+      type: Number,
+      default: -122.4194,
     },
   },
   {

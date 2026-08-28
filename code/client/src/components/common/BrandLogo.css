@@ -1,0 +1,89 @@
+.brand-logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none !important;
+  user-select: none;
+}
+
+.brand-logo-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  transition: transform 0.2s ease;
+}
+
+.brand-logo-link:hover .brand-logo-container {
+  transform: translateY(-1px);
+}
+
+.brand-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-size-small .brand-svg {
+  width: 28px;
+  height: 28px;
+}
+
+.brand-size-medium .brand-svg {
+  width: 36px;
+  height: 36px;
+}
+
+.brand-size-large .brand-svg {
+  width: 44px;
+  height: 44px;
+}
+
+.brand-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-main-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+}
+
+.brand-size-small .brand-main-title {
+  font-size: 1.1rem;
+}
+
+.brand-size-large .brand-main-title {
+  font-size: 1.65rem;
+}
+
+.brand-light .title-primary {
+  color: #0f172a;
+}
+
+.brand-light .title-secondary {
+  color: #006aff;
+}
+
+.brand-dark .title-primary {
+  color: #ffffff;
+}
+
+.brand-dark .title-secondary {
+  color: #38bdf8;
+}
+
+.brand-subtitle {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+.brand-dark .brand-subtitle {
+  color: #94a3b8;
+}

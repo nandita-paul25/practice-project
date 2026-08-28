@@ -267,6 +267,8 @@ function AdminProperties({ isModalOpen, setIsModalOpen }) {
     sqft: '2000',
     status: 'Active',
     agent: 'Sarah Connor',
+    latitude: '37.7749',
+    longitude: '-122.4194',
     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=80'
   });
 
@@ -326,6 +328,8 @@ function AdminProperties({ isModalOpen, setIsModalOpen }) {
       sqft: '2000',
       status: 'Active',
       agent: 'Sarah Connor',
+      latitude: '37.7749',
+      longitude: '-122.4194',
       image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=80'
     });
     setSelectedProperty(null);
@@ -335,17 +339,19 @@ function AdminProperties({ isModalOpen, setIsModalOpen }) {
   const handleEditModal = (prop) => {
     setSelectedProperty(prop);
     setFormData({
-      title: prop.title,
-      location: prop.location,
-      price: prop.price,
-      type: prop.type,
-      category: prop.category,
-      beds: prop.beds,
-      baths: prop.baths,
-      sqft: prop.sqft,
-      status: prop.status,
-      agent: prop.agent,
-      image: prop.image
+      title: prop.title || '',
+      location: prop.location || '',
+      price: prop.price || '',
+      type: prop.type || 'For Sale',
+      category: prop.category || 'Single Family',
+      beds: prop.beds || '3',
+      baths: prop.baths || '2',
+      sqft: prop.sqft || '2000',
+      status: prop.status || 'Active',
+      agent: prop.agent || 'Sarah Connor',
+      latitude: prop.latitude || '37.7749',
+      longitude: prop.longitude || '-122.4194',
+      image: prop.image || ''
     });
     setIsModalOpen(true);
   };
@@ -630,6 +636,29 @@ function AdminProperties({ isModalOpen, setIsModalOpen }) {
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                   />
+                </div>
+
+                <div className="form-group-row">
+                  <div className="form-field">
+                    <label>Map Latitude</label>
+                    <input
+                      type="number"
+                      step="any"
+                      placeholder="e.g. 37.7749"
+                      value={formData.latitude}
+                      onChange={(e) => setFormData({ ...formData, latitude: e.target.value })}
+                    />
+                  </div>
+                  <div className="form-field">
+                    <label>Map Longitude</label>
+                    <input
+                      type="number"
+                      step="any"
+                      placeholder="e.g. -122.4194"
+                      value={formData.longitude}
+                      onChange={(e) => setFormData({ ...formData, longitude: e.target.value })}
+                    />
+                  </div>
                 </div>
 
                 <div className="form-group-row">

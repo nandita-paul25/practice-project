@@ -27,6 +27,11 @@ function AdminDashboard({ onNavigate, onOpenAddProperty }) {
   const [usersCount, setUsersCount] = useState({ total: 0, agents: 0 });
   const [loadingUsers, setLoadingUsers] = useState(true);
 
+  // Dynamic Properties & Inquiries state
+  const [properties, setProperties] = useState([]);
+  const [inquiries, setInquiries] = useState([]);
+  const [loadingProperties, setLoadingProperties] = useState(true);
+
   useEffect(() => {
     const fetchUserStats = async () => {
       try {
@@ -42,95 +47,67 @@ function AdminDashboard({ onNavigate, onOpenAddProperty }) {
         setLoadingUsers(false);
       }
     };
+
+    const fetchPropertiesAndInquiries = async () => {
+      setLoadingProperties(true);
+      // 1. Fetch Properties
+      try {
+        const propRes = await fetch(API_ENDPOINTS.PROPERTIES.BASE);
+        if (propRes.ok) {
+          const propData = await propRes.json();
+          if (Array.isArray(propData) && propData.length > 0) {
+            const formatted = propData.map((item, idx) => ({
+              id: item._id ? `MLS-${item._id.slice(-5).toUpperCase()}` : `MLS-${1000 + idx}`,
+              rawId: item._id,
+              title: item.title,
+              location: `${item.address}, ${item.city}`,
+              price: item.listingStatus === 'For Rent' ? `$${Number(item.price).toLocaleString()} / mo` : `$${Number(item.price).toLocaleString()}`,
+              numericPrice: Number(item.price) || 500000,
+              type: item.listingStatus || 'For Sale',
+              status: item.listingStatus === 'Pending' ? 'Pending' : 'Active',
+              views: 800 + idx * 240,
+              image: item.images && item.images.length > 0 ? item.images[0] : 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=400&q=80',
+            }));
+            setProperties(formatted);
+          }
+        }
+      } catch (e) {
+        const stored = localStorage.getItem('zillow_properties_list');
+        if (stored) {
+          try { setProperties(JSON.parse(stored)); } catch (err) {}
+        }
+      }
+
+      // 2. Fetch Inquiries
+      try {
+        const inqRes = await fetch(API_ENDPOINTS.INQUIRIES.BASE);
+        if (inqRes.ok) {
+          const inqData = await inqRes.json();
+          if (Array.isArray(inqData)) {
+            setInquiries(inqData);
+          }
+        }
+      } catch (e) {
+        const storedInq = localStorage.getItem('zillow_inquiries_list');
+        if (storedInq) {
+          try { setInquiries(JSON.parse(storedInq)); } catch (err) {}
+        }
+      }
+
+      setLoadingProperties(false);
+    };
+
     fetchUserStats();
+    fetchPropertiesAndInquiries();
   }, []);
 
-  // Mock data for recent listings
-  const recentListings = [
-    {
-      id: 'MLS-98432',
-      title: 'Modern Waterfront Villa',
-      location: 'Malibu, CA 90265',
-      price: '$4,850,000',
-      type: 'For Sale',
-      beds: 5,
-      baths: 6,
-      sqft: '4,500',
-      status: 'Active',
-      views: '1,240',
-      image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-      id: 'MLS-88210',
-      title: 'Downtown Penthouse Suite',
-      location: 'Seattle, WA 98101',
-      price: '$6,200 / mo',
-      type: 'For Rent',
-      beds: 3,
-      baths: 3,
-      sqft: '2,100',
-      status: 'Active',
-      views: '890',
-      image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-      id: 'MLS-77491',
-      title: 'Suburban Family Residence',
-      location: 'Austin, TX 78701',
-      price: '$890,000',
-      type: 'For Sale',
-      beds: 4,
-      baths: 3,
-      sqft: '2,800',
-      status: 'Pending',
-      views: '2,150',
-      image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&q=80',
-    },
-    {
-      id: 'MLS-66320',
-      title: 'Luxury Beachfront Condo',
-      location: 'Miami, FL 33139',
-      price: '$1,450,000',
-      type: 'For Sale',
-      beds: 2,
-      baths: 2.5,
-      sqft: '1,750',
-      status: 'Active',
-      views: '3,410',
-      image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=400&q=80',
-    },
-  ];
+  const forSaleCount = properties.filter(p => p.type === 'For Sale').length;
+  const forRentCount = properties.filter(p => p.type === 'For Rent').length;
+  const pendingCount = properties.filter(p => p.status === 'Pending').length;
+  const totalVolume = properties.reduce((sum, p) => sum + (p.numericPrice || 0), 0);
 
-  // Mock lead feed
-  const recentLeads = [
-    {
-      id: 'L-101',
-      name: 'Alexander Wright',
-      type: 'Tour Request',
-      property: 'Modern Waterfront Villa',
-      date: 'Today, 2:15 PM',
-      status: 'New',
-      phone: '(555) 234-5678',
-    },
-    {
-      id: 'L-102',
-      name: 'Elena Rostova',
-      type: 'Agent Contact',
-      property: 'Downtown Penthouse Suite',
-      date: 'Today, 11:30 AM',
-      status: 'In Contact',
-      phone: '(555) 876-5432',
-    },
-    {
-      id: 'L-103',
-      name: 'David Miller',
-      type: 'Home Valuation',
-      property: '124 Oak Street, Austin TX',
-      date: 'Yesterday',
-      status: 'Closed',
-      phone: '(555) 345-6789',
-    },
-  ];
+  const recentListings = properties.slice(0, 4);
+  const recentLeads = inquiries.slice(0, 4);
 
   return (
     <div className="admin-dashboard-view">
@@ -161,10 +138,10 @@ function AdminDashboard({ onNavigate, onOpenAddProperty }) {
               <DollarSign size={20} />
             </div>
           </div>
-          <div className="kpi-value">$24.8M</div>
+          <div className="kpi-value">${(totalVolume / 1000000).toFixed(1)}M</div>
           <div className="kpi-footer text-success">
             <TrendingUp size={14} />
-            <span>+12.4% vs last month</span>
+            <span>Real-time Portfolio Value</span>
           </div>
         </div>
 
@@ -175,10 +152,10 @@ function AdminDashboard({ onNavigate, onOpenAddProperty }) {
               <Building2 size={20} />
             </div>
           </div>
-          <div className="kpi-value">128</div>
+          <div className="kpi-value">{loadingProperties ? '...' : properties.length}</div>
           <div className="kpi-footer text-success">
             <TrendingUp size={14} />
-            <span>8 For Sale / 40 For Rent</span>
+            <span>{forSaleCount} For Sale / {forRentCount} For Rent</span>
           </div>
         </div>
 
@@ -189,10 +166,10 @@ function AdminDashboard({ onNavigate, onOpenAddProperty }) {
               <MessageSquare size={20} />
             </div>
           </div>
-          <div className="kpi-value">342</div>
+          <div className="kpi-value">{inquiries.length}</div>
           <div className="kpi-footer text-success">
             <TrendingUp size={14} />
-            <span>+18% conversion rate</span>
+            <span>Live CRM Incoming Leads</span>
           </div>
         </div>
 
@@ -408,25 +385,29 @@ function AdminDashboard({ onNavigate, onOpenAddProperty }) {
           </div>
 
           <div className="leads-feed-list">
-            {recentLeads.map((lead) => (
-              <div key={lead.id} className="lead-feed-item">
-                <div className="lead-avatar">
-                  {lead.name.split(' ').map(n => n[0]).join('')}
-                </div>
-                <div className="lead-details">
-                  <div className="lead-name-row">
-                    <span className="lead-name">{lead.name}</span>
-                    <span className={`lead-status-pill ${lead.status === 'New' ? 'new' : lead.status === 'In Contact' ? 'contacted' : 'closed'}`}>
-                      {lead.status}
-                    </span>
+            {recentLeads.map((lead, idx) => {
+              const name = lead.leadName || lead.name || 'Anonymous Lead';
+              const initials = name.split(' ').map(n => n[0]).join('').slice(0, 2);
+              return (
+                <div key={lead._id || lead.id || idx} className="lead-feed-item">
+                  <div className="lead-avatar">
+                    {initials}
                   </div>
-                  <div className="lead-type">{lead.type} • <small>{lead.property}</small></div>
-                  <div className="lead-time">
-                    <Clock size={12} /> {lead.date} • {lead.phone}
+                  <div className="lead-details">
+                    <div className="lead-name-row">
+                      <span className="lead-name">{name}</span>
+                      <span className={`lead-status-pill ${lead.status === 'New' ? 'new' : lead.status === 'In Contact' ? 'contacted' : 'closed'}`}>
+                        {lead.status || 'New'}
+                      </span>
+                    </div>
+                    <div className="lead-type">{lead.type || 'Tour Request'} • <small>{lead.property}</small></div>
+                    <div className="lead-time">
+                      <Clock size={12} /> {lead.receivedTime || lead.date || 'Recent'} • {lead.phone || '(555) 000-0000'}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {userRole === 'admin' && (

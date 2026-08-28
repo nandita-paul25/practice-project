@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShieldCheck, Lock, Mail, Eye, EyeOff, Building2, ArrowLeft, Loader2 } from 'lucide-react';
-import { API_ENDPOINTS } from '../../config/apiConfig';
+import { BrandLogo } from '../../components/common/BrandLogo';
 import './AdminLogin.css';
 
 function AdminLogin() {
@@ -69,12 +69,12 @@ function AdminLogin() {
 
         {/* Branding & Header */}
         <div className="admin-login-header">
-          <div className="admin-logo-box">
-            <Building2 size={28} className="text-primary" />
+          <div className="d-flex justify-content-center mb-3">
+            <BrandLogo variant="light" size="large" />
           </div>
-          <h2 className="admin-login-title">Zillow Admin Portal</h2>
+          <h2 className="admin-login-title">Admin Portal</h2>
           <p className="admin-login-subtitle">
-            Secure Administrator Authentication Portal
+            Secure EstateVue Real Estate Administration System
           </p>
         </div>
 

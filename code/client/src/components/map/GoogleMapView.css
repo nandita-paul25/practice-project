@@ -1,0 +1,103 @@
+.google-map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  background-color: #e2e8f0;
+}
+
+.map-custom-price-pin {
+  background-color: #006aff;
+  color: #ffffff;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  box-shadow: 0 4px 10px rgba(0, 106, 255, 0.35);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  user-select: none;
+  transform: translate(-50%, -100%);
+}
+
+.map-custom-price-pin:hover,
+.map-custom-price-pin.active {
+  background-color: #0f172a;
+  color: #ffffff;
+  border-color: #006aff;
+  transform: translate(-50%, -100%) scale(1.15);
+  z-index: 999;
+}
+
+.custom-leaflet-price-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
+
+.map-info-window-card {
+  width: 220px;
+  padding: 4px;
+}
+
+.map-info-window-card img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.map-info-window-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 2px;
+}
+
+.map-info-window-price {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #006aff;
+}
+
+/* Fallback Map Overlay styling */
+.map-fallback-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.map-fallback-grid {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+.fallback-interactive-pin {
+  position: absolute;
+  z-index: 10;
+}

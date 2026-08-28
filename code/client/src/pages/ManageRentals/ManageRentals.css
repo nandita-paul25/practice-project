@@ -1,14 +1,86 @@
+.manage-rentals-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f8fafc;
+}
+
 .manage-rentals-hero {
-  background: linear-gradient(135deg, #092c4c 0%, #006aff 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
   color: #ffffff;
-  padding: 70px 24px;
+  padding: 3.5rem 1rem;
   text-align: center;
 }
 
-.rental-dashboard-card {
-  background: #ffffff;
-  border: 1px solid #e1e1e5;
+.rental-tab-btn {
+  border: none;
+  background-color: transparent;
+  padding: 0.5rem 1.25rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #64748b;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.rental-tab-btn.active {
+  color: #006aff;
+  border-bottom-color: #006aff;
+}
+
+.rental-tab-btn:hover {
+  color: #0f172a;
+}
+
+.modal-backdrop-rentals {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal-card-rentals {
+  background-color: #ffffff;
   border-radius: 16px;
-  padding: 32px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  max-width: 620px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.modal-header-rentals {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header-rentals h4 {
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0;
+}
+
+.modal-body-rentals {
+  padding: 1.5rem;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.modal-footer-rentals {
+  padding: 1rem 1.5rem;
+  background-color: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
 }

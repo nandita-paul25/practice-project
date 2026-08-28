@@ -24,7 +24,9 @@ import HousesForRent from './pages/HousesForRent/HousesForRent';
 import PropertyDetails from './pages/PropertyDetails/PropertyDetails';
 import Admin from './pages/Admin/Admin';
 import AdminLogin from './pages/Admin/AdminLogin';
-import ResetPassword from './pages/Auth/ResetPassword';
+import { ResetPassword } from './pages/ResetPassword/ResetPassword';
+import Blogs from './pages/Blogs/Blogs';
+import BlogDetails from './pages/BlogDetails/BlogDetails';
 
 function App() {
   return (
@@ -40,6 +42,8 @@ function App() {
         <Route path="/manage-rentals" element={<ManageRentals />} />
         <Route path="/advertise" element={<Advertise />} />
         <Route path="/help" element={<Help />} />
+        <Route path="/blogs" element={<Blogs />} />
+        <Route path="/blog/:id" element={<BlogDetails />} />
         <Route path="/saved" element={<Saved />} />
         <Route path="/about-us" element={<AboutUs />} />
         <Route path="/press" element={<Press />} />

@@ -38,8 +38,8 @@ export const AgentFinder = () => {
         if (response.ok) {
           const allUsers = await response.json();
           if (Array.isArray(allUsers)) {
-            // Filter strictly for users registered with role 'agent' or 'admin'
-            fetchedAgents = allUsers.filter(u => u.role === 'agent' || u.role === 'admin');
+            // Filter strictly for users registered with role 'agent' (exclude admins)
+            fetchedAgents = allUsers.filter(u => u.role === 'agent');
           }
         }
       } catch (err) {

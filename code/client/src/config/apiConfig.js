@@ -20,6 +20,7 @@ export const API_ENDPOINTS = {
     UPDATE_PROFILE: `${API_BASE_URL}/users/profile`,
     FORGOT_PASSWORD: `${API_BASE_URL}/auth/forgot-password`,
     RESET_PASSWORD: (token) => `${API_BASE_URL}/auth/reset-password/${token}`,
+    GOOGLE: `${API_BASE_URL}/auth/google`,
   },
 
   // Property Listings Endpoints
@@ -61,6 +62,12 @@ export const API_ENDPOINTS = {
   RENTALS: {
     DASHBOARD: `${API_BASE_URL}/rentals/dashboard`,
     LEASES: `${API_BASE_URL}/rentals/leases`,
+  },
+
+  // Real Estate Blogs & Guides
+  BLOGS: {
+    BASE: `${API_BASE_URL}/blogs`,
+    DETAILS: (id) => `${API_BASE_URL}/blogs/${id}`,
   },
 };
 

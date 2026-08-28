@@ -185,8 +185,42 @@ export const PropertyDetails = () => {
     }
   };
 
-  const handleTourSubmit = (e) => {
+  const handleTourSubmit = async (e) => {
     e.preventDefault();
+
+    const payload = {
+      leadName: senderName || 'Anonymous Lead',
+      email: senderEmail || 'buyer@gmail.com',
+      phone: senderPhone || '(555) 123-4567',
+      type: tourType === 'in-person' ? 'In-Person Tour Request' : 'Contact Agent Form',
+      property: `${property.address}, ${property.city} (${property.title || 'Property'})`,
+      preferredDate: tourDate ? `Date: ${tourDate}` : 'Immediate',
+      message: message || 'Hello, I am interested in scheduling a property tour.',
+      status: 'New',
+      assignedAgent: agentObj?.name || 'Sarah Connor',
+      receivedTime: 'Just now'
+    };
+
+    try {
+      await fetch(API_ENDPOINTS.INQUIRIES.BASE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (err) {
+      console.warn('API submission failed, persisting inquiry locally:', err);
+    }
+
+    // LocalStorage fallback sync
+    const stored = localStorage.getItem('zillow_inquiries_list');
+    const existing = stored ? JSON.parse(stored) : [];
+    const newInquiry = {
+      _id: 'inq_' + Date.now(),
+      id: 'inq_' + Date.now(),
+      ...payload
+    };
+    localStorage.setItem('zillow_inquiries_list', JSON.stringify([newInquiry, ...existing]));
+
     setSubmitSuccess(true);
     setTimeout(() => {
       setSubmitSuccess(false);

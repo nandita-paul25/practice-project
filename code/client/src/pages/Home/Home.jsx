@@ -12,27 +12,30 @@ import { BookOpen, TrendingUp, ShieldCheck, ArrowRight } from 'lucide-react';
 import { API_ENDPOINTS } from '../../config/apiConfig';
 import './Home.css';
 
-const ARTICLES = [
+const DEFAULT_ARTICLES = [
   {
-    id: 1,
+    _id: '1',
+    id: '1',
     title: 'First-Time Homebuyer’s Complete Checklist',
     category: 'Buying Advice',
     readTime: '5 min read',
-    img: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=600&q=80'
   },
   {
-    id: 2,
+    _id: '2',
+    id: '2',
     title: 'Should You Rent or Buy a Home in 2026?',
     category: 'Market Trends',
     readTime: '7 min read',
-    img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80'
   },
   {
-    id: 3,
+    _id: '3',
+    id: '3',
     title: '10 High-ROI Home Improvements Before Selling',
     category: 'Home Improvement',
     readTime: '4 min read',
-    img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80'
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80'
   }
 ];
 
@@ -40,8 +43,36 @@ export const Home = () => {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [homesForYou, setHomesForYou] = useState([]);
   const [rentalHomes, setRentalHomes] = useState([]);
+  const [recentBlogs, setRecentBlogs] = useState(DEFAULT_ARTICLES);
 
   useEffect(() => {
+    const fetchRecentBlogs = async () => {
+      try {
+        const response = await fetch(API_ENDPOINTS.BLOGS.BASE);
+        if (response.ok) {
+          const data = await response.json();
+          if (Array.isArray(data) && data.length > 0) {
+            setRecentBlogs(data.slice(0, 3));
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('API fetch for blogs failed, checking local storage:', err);
+      }
+
+      const stored = localStorage.getItem('zillow_blogs_list');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setRecentBlogs(parsed.slice(0, 3));
+          }
+        } catch (e) {}
+      }
+    };
+
+    fetchRecentBlogs();
+
     const fetchAdminProperties = async () => {
       try {
         const response = await fetch(API_ENDPOINTS.PROPERTIES.BASE);
@@ -156,28 +187,31 @@ export const Home = () => {
               <h2 className="fw-bold text-dark mb-1">Real Estate Guides & Insights</h2>
               <p className="text-secondary mb-0">Expert tips to help you navigate buying, renting, and selling.</p>
             </div>
-            <Link to="/help" className="text-primary fw-semibold text-decoration-none d-flex align-items-center gap-1">
+            <Link to="/blogs" className="text-primary fw-semibold text-decoration-none d-flex align-items-center gap-1">
               Explore All Guides <ArrowRight size={16} />
             </Link>
           </div>
 
           <Row xs={1} md={3} className="g-4">
-            {ARTICLES.map((art) => (
-              <Col key={art.id}>
-                <Link to="/help" className="text-decoration-none">
-                  <Card className="h-100 border-1 shadow-sm rounded-4 overflow-hidden article-card-hover">
-                    <Card.Img variant="top" src={art.img} style={{ height: '180px', objectFit: 'cover' }} />
-                    <Card.Body className="d-flex flex-column justify-content-between p-4">
-                      <div>
-                        <div className="text-primary small fw-bold mb-2 text-uppercase">{art.category}</div>
-                        <Card.Title className="fw-bold text-dark fs-5 mb-2">{art.title}</Card.Title>
-                      </div>
-                      <div className="text-muted small mt-3">{art.readTime}</div>
-                    </Card.Body>
-                  </Card>
-                </Link>
-              </Col>
-            ))}
+            {recentBlogs.map((art) => {
+              const id = art._id || art.id;
+              return (
+                <Col key={id}>
+                  <Link to={`/blog/${id}`} className="text-decoration-none">
+                    <Card className="h-100 border-1 shadow-sm rounded-4 overflow-hidden article-card-hover">
+                      <Card.Img variant="top" src={art.image || art.img} style={{ height: '180px', objectFit: 'cover' }} />
+                      <Card.Body className="d-flex flex-column justify-content-between p-4">
+                        <div>
+                          <div className="text-primary small fw-bold mb-2 text-uppercase">{art.category}</div>
+                          <Card.Title className="fw-bold text-dark fs-5 mb-2">{art.title}</Card.Title>
+                        </div>
+                        <div className="text-muted small mt-3">{art.readTime}</div>
+                      </Card.Body>
+                    </Card>
+                  </Link>
+                </Col>
+              );
+            })}
           </Row>
         </Container>
       </section>

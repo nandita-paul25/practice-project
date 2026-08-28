@@ -6,6 +6,7 @@ import AdminUsers from './AdminUsers';
 import AdminInquiries from './AdminInquiries';
 import AdminProfile from './AdminProfile';
 import AdminSettings from './AdminSettings';
+import AdminBlogs from './AdminBlogs';
 
 function Admin() {
   const [activeTab, setActiveTab] = useState('dashboard');
@@ -41,6 +42,8 @@ function Admin() {
             setIsModalOpen={setIsPropertyModalOpen}
           />
         );
+      case 'blogs':
+        return <AdminBlogs />;
       case 'users':
         return userRole === 'admin' ? (
           <AdminUsers globalSearch={globalSearch} setGlobalSearch={setGlobalSearch} />
